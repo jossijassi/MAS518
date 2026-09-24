@@ -1,0 +1,21 @@
+Spørsmål til HMH
+Sendt
+Kan de bistå med PC til Simulering? Helst ikke, evt må vi sjekke om vi kan sette den på Jostein
+Dimensjoner på ting:
+Hvilke KUKA robot er det? Vi kan evt velge robot
+1 × KUKA KR30 R2100 (KR(vekt) R(Reach))
+1 × KUKA KR560 R3100-2 HI
+ 
+Hvor stor er Riseren? Nicolai sende størrelse på raiser
+Har dere filer som viser hvordan den ser ut?
+Har dere en prioriterings liste over hva de vil ha? Clamp-teknologien er høyt prioritert. Vision er høyt prioritert. Overstyring av robot arm. (Kjøre på posisjon eller Torque).
+Sånn at vi ikke jobber med deler som ikke er så viktig
+Er det noen konsepter/løsninger på toolet og innfestningen allerede? Ikke noe ordentlig. De har en 3D print. Kan ta se på forskjellige løsninger fra andre bransjer
+Må toolet være mulig å ha forskjellige størrelser på til forskjellige kabelstørrelser. Nei. Ø9*5mm(45mm)
+Hvilke begrensninger har vi? 1 lidar, 1 kamera
+Hvor mye beveger Riseren seg fra Well Center (maks avstand evt maks hastighet)
+Fra WC beveger den seg: (får tall på det)
+
+Nye spørsmål
+Er det et spesifikt sted på raiseren som de skal settes fast? 
+- Marine riser mux clamp
