@@ -1,0 +1,71 @@
+# ---------------- Python ----------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---------------- Isaac Sim / USD ----------------
+# converted assets are regenerated from the STL / URDF on first run
+*.usd
+*.usda
+*.usdc
+*.usdz
+# but keep hand-made USD files if you add any: !path/to/file.usd
+# Isaac Sim example output and caches
+_example_output_*/
+*.kit.log
+.thumbs/
+# Onshape importer output (Parts/ folders are large; re-import instead)
+**/Parts/
+
+# ---------------- robot imports ----------------
+# USD produced by the URDF importer lands next to the URDF
+**/RobotArms/**/*.usd
+**/RobotArms/**/configuration/
+**/RobotArms/**/meshes/*.usd
+
+# ---------------- logs and data ----------------
+*.log
+logs/
+*.csv
+*.npz
+*.bag
+rosbag2_*/
+
+# ---------------- SolidWorks ----------------
+*.~*
+~$*
+*.bak
+*.swj
+*.swtmp
+swxJRNL.swj
+swxJRNL.bak
+Thumbs.db
+
+# ---------------- MATLAB / Simulink ----------------
+*.asv
+*.m~
+*.mlx~
+*.slx.autosave
+*.mdl.autosave
+*.slx.r20*
+*.slx.bak
+*.mdl.bak
+*.slxc
+*.autosave
+slprj/
+sccprj/
+codegen/
+*_ert_rtw/
+*_grt_rtw/
+*.mex*
+*.p
+*.mldatx
+octave-workspace
+
+# ---------------- editors / OS ----------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
