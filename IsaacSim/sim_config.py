@@ -16,7 +16,7 @@ RISER_PART_ROT = (0, 0, 90)             # per-part rotation to get the STL uprig
 RISER_RADIUS   = 1.5494 / 2.0           # pipe radius [m]; None = estimate from bounding box
 
 # riser appearance: hide the stack, keep a thin band at the lidar's scan height for the sensor
-TRANSLUCENT = True
+TRANSLUCENT = False
 BAND_HEIGHT = 0.1                       # [m]
 BAND_WALL   = 0.02                      # [m]
 
@@ -41,19 +41,24 @@ ROBOT    = "KR210"
 ARM_POS  = (0.0, 3.5, 0.25)             # base relative to well center [m]
 ARM_ROT  = (0, 0, -90)                  # roll, pitch, yaw [deg]
 
-ARM_MODE     = "track"                  # "home" | "test" | "track"
+# ---------------- tool camera ----------------
+ARM_MODE     = "watch"             # home | test | track | watch
+LEAD_SEC     = 0.0                 # [s] track: aim this far ahead on the predicted path; 0 = current estimate
+WATCH_POS    = (0.0, 2.2, 1.2)     # [m] watch: where the tool is held
+WATCH_LOOK   = (0.0, 0.0, 0.125)   # [m] watch: what the camera points at
 TOOL_Z       = 1.5                      # tool height above deck [m]
 STANDOFF     = 0.5                      # distance from riser surface to tool [m]
-USE_PRED     = True                     # follow the prediction instead of the current estimate
-TOOL_AIM     = (0.0, 0.0, 1.0)          # world direction the tool axis should point
-IK_LAMBDA    = 0.05                     # damping for the least-squares IK
-IK_W_ROT     = 0.3                      # orientation weight relative to position
+IK_W_ROT     = 1.0
 IK_K_POSTURE = 0.05                     # nullspace pull toward home per frame
+IK_LAMBDA    = 0.05                     # damping for the least-squares IK
+
+
 
 # ---------------- tracking ----------------
 TRAIL_SEC = 5.0                         # history shown [s]
 PRED_SEC  = 1.0                         # prediction horizon [s]
 GATE_R    = 1.0                         # accept candidates within this radius of the prediction [m]
+
 
 # ---------------- visualization ----------------
 MAX_RANGE = 30.0
@@ -62,4 +67,14 @@ NEAR, FAR = 0.5, 10.0                   # beam color: red at NEAR, green at FAR
 WHITE     = (1.0, 1.0, 1.0, 0.35)
 FPS_GUESS = 60.0
 LIDAR_ROTATING_VIEW = False             # True: show rotating sweep, False: accumulated full scan
-DBG = False
+DBG = True
+
+# ---------------- tool camera ----------------
+CAM_ENABLE   = True
+CAM_OFFSET   = (0.0, 0.0, 0.10)    # [m] housing position in the tool frame
+CAM_ROT      = (0.0, 0.0, 0.0)     # [deg] housing rotation in the tool frame
+CAM_RES      = (640, 480)
+CAM_HZ       = 20
+CAM_HFOV_DEG = 70.0                # horizontal field of view
+CAM_WINDOW   = True
+DBG          = True

@@ -1,5 +1,10 @@
-"""Arm control: joint-space modes and a damped-least-squares IK that keeps the tool at a standoff
-from the riser with its axis along TOOL_AIM. Jacobian from PhysX, tool pose from Fabric."""
+"""Arm control: joint-space modes and a damped-least-squares IK.
+Modes (sim_config.ARM_MODE):
+  home   hold the home pose
+  test   swing joint 1
+  track  tool at STANDOFF from the riser, at TOOL_Z, tool axis along TOOL_AIM
+  watch  tool held at WATCH_POS with the camera pointing at WATCH_LOOK
+Jacobian from PhysX, tool pose from Fabric."""
 from types import SimpleNamespace
 import numpy as np
 from isaacsim.core.prims import Articulation as ArticulationView, XFormPrim
@@ -22,6 +27,8 @@ class ArmController:
         self.arm_root, self.tool_path, self.stage = ctx.arm_root, ctx.tool_path, ctx.stage
         self.riser_radius = ctx.riser_radius
         self.tool_track = []                                   # (t, x, y, z)
+        self.watch_axis = None                                 # set by run_sim from the camera; None = tool_axis
+        self.aim_err_deg = 0.0
 
     # ---------- setup (after world.reset()) ----------
     def initialize(self):
@@ -65,7 +72,7 @@ class ArmController:
         self.dq_max = qd * self.dt
         print(f"  tool speed limit {self.tool_max_vel} m/s; joint speed limits {np.round(np.degrees(qd))} deg/s")
 
-        # workspace check
+        # workspace check (track mode)
         base_xy = np.array(C.ARM_POS[:2], dtype=float)
         d_near = np.linalg.norm(base_xy) - C.R_MAX - (self.riser_radius + C.STANDOFF)
         d_far = np.linalg.norm(base_xy) + C.R_MAX - (self.riser_radius + C.STANDOFF)
@@ -102,17 +109,30 @@ class ArmController:
             tgt = base + v * (0.9 * self.reach / dist)
         return tgt, np.array(C.TOOL_AIM, dtype=float)
 
-    def ik_step(self, q, target, aim_dir):
-        """One damped-least-squares step: position + tool axis along aim_dir, nullspace pull toward home."""
+    def ik_step(self, q, target, aim_dir, tool_axis=None):
+        """One damped-least-squares step: position + tool axis along aim_dir, nullspace pull toward home.
+        tool_axis: unit vector in the tool frame to align (default: YAML tool_axis)."""
         p, Rt = self.tool_pose()
         e_p = target - p
         err = float(np.linalg.norm(e_p))
         max_step = self.tool_max_vel * self.dt
         if err > max_step:
             e_p *= max_step / err
-        a_cur = Rt @ self.tool_axis
+
+        # orientation error as a rotation vector with true magnitude (works from 0 to 180 deg)
+        a_cur = Rt @ (self.tool_axis if tool_axis is None else tool_axis)
         a_des = aim_dir / (np.linalg.norm(aim_dir) + 1e-9)
-        e_r = np.cross(a_cur, a_des)
+        c = np.cross(a_cur, a_des)
+        s, d = np.linalg.norm(c), float(a_cur @ a_des)
+        ang = np.arctan2(s, d)
+        if s < 1e-6:                                            # parallel or anti-parallel
+            c = np.cross(a_cur, [0.0, 0.0, 1.0])
+            if np.linalg.norm(c) < 1e-6:
+                c = np.array([1.0, 0.0, 0.0])
+            s = np.linalg.norm(c)
+        e_r = c / s * ang
+        self.aim_err_deg = float(np.degrees(ang))
+
         e = np.r_[e_p, C.IK_W_ROT * e_r]
         J = self.jacobian6()
         J[3:] *= C.IK_W_ROT
@@ -127,18 +147,33 @@ class ArmController:
 
     # ---------- per-frame ----------
     def step(self, t, est, pred_pts, mode=C.ARM_MODE):
-        """Runs one control step. Returns SimpleNamespace(target, aim, tool_err) (fields None if not tracking)."""
+        """Runs one control step. Returns SimpleNamespace(target, aim, tool_err) (fields None if idle)."""
         out = SimpleNamespace(target=None, aim=None, tool_err=None)
+
         if mode == "test":
             q = self.q_home.copy()
             q[0] = np.deg2rad(30) * np.sin(2 * np.pi * t / 6.0)
             self.ctrl.apply_action(ArticulationAction(joint_positions=q))
+
         elif mode == "track" and est is not None:
-            goal_xy = pred_pts[-1] if (C.USE_PRED and pred_pts is not None) else est
+            goal_xy = est
+            if C.LEAD_SEC > 0 and pred_pts is not None and len(pred_pts) > 1:
+                frac = min(C.LEAD_SEC / C.PRED_SEC, 1.0)
+                goal_xy = pred_pts[int(round(frac * (len(pred_pts) - 1)))]
             out.target, out.aim = self.target(np.asarray(goal_xy, dtype=float))
             q_now = np.asarray(self.arm.get_joint_positions(), dtype=float)
             q_cmd, out.tool_err = self.ik_step(q_now, out.target, out.aim)
             self.ctrl.apply_action(ArticulationAction(joint_positions=q_cmd))
+
+        elif mode == "watch":
+            pos = np.asarray(C.WATCH_POS, dtype=float)
+            aim = np.asarray(C.WATCH_LOOK, dtype=float) - pos
+            aim /= np.linalg.norm(aim)
+            out.target, out.aim = pos, aim
+            q_now = np.asarray(self.arm.get_joint_positions(), dtype=float)
+            q_cmd, out.tool_err = self.ik_step(q_now, pos, aim, tool_axis=self.watch_axis)
+            self.ctrl.apply_action(ArticulationAction(joint_positions=q_cmd))
+
         # mode == "home": the home action from initialize() stays active
 
         tp = self.tool_pos()

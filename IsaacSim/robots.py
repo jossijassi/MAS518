@@ -5,34 +5,57 @@ import numpy as np
 import yaml
 import omni.kit.commands
 from isaacsim.storage.native import get_assets_root_path
+from isaacsim.core.utils.extensions import enable_extension
 from pxr import Usd, UsdPhysics, PhysxSchema
 
 
 ROBOT_DIR = "/home/pc/MAS518/CAD/RobotArms"
 
 def urdf_to_usd(urdf_path, fixed_base=True, convex_decomp=False):
-    """Imports a URDF into a USD next to it (once, or when the URDF is newer). Returns the USD path."""
-    out_dir = os.path.dirname(urdf_path)
-    name = os.path.splitext(os.path.basename(urdf_path))[0]
-    usd_path = os.path.join(out_dir, f"{name}.usd")
-    if os.path.exists(usd_path) and os.path.getmtime(usd_path) > os.path.getmtime(urdf_path):
-        print("using existing", usd_path)
-        return usd_path
-    _, cfg = omni.kit.commands.execute("URDFCreateImportConfig")
+    """Imports a URDF with the Isaac Sim 6 URDF importer into <urdf folder>/usd/ (once, or when the
+    URDF is newer). Returns the path of the generated main USD file."""
+    urdf_path = os.path.abspath(urdf_path)
+    out_dir = os.path.join(os.path.dirname(urdf_path), "usd")
+
+    def newest_usd():
+        if not os.path.isdir(out_dir):
+            return None
+        files = [os.path.join(d, f) for d, _, fs in os.walk(out_dir)
+                 for f in fs if f.endswith((".usd", ".usda", ".usdc"))]
+        files = [f for f in files if os.path.getmtime(f) > os.path.getmtime(urdf_path)]
+        return max(files, key=os.path.getmtime) if files else None
+
+    cached = newest_usd()
+    if cached:
+        print("using existing", cached)
+        return cached
+
+    # the importer needs these two extensions (same as NVIDIA's standalone example)
+    enable_extension("omni.scene.optimizer.core")
+    enable_extension("isaacsim.robot.schema")
+    enable_extension("isaacsim.asset.importer.urdf")
+    from isaacsim.asset.importer.urdf import URDFImporter, URDFImporterConfig
+
+    cfg = URDFImporterConfig()
+    cfg.urdf_path = urdf_path
+    cfg.usd_path = out_dir                        # directory, the importer picks the file name
     cfg.merge_fixed_joints = True
     cfg.fix_base = fixed_base
-    cfg.make_default_prim = True
-    cfg.convex_decomp = convex_decomp
-    cfg.default_drive_type = 1                  # position drive
-    cfg.default_drive_strength = 1e6
-    cfg.default_position_drive_damping = 1e5
-    cfg.distance_scale = 1.0
-    ok, _ = omni.kit.commands.execute("URDFParseAndImportFile",
-                                      urdf_path=urdf_path, import_config=cfg, dest_path=usd_path)
-    if not ok:
+    cfg.collision_from_visuals = True             # Onshape exports usually have no <collision>
+    cfg.collision_type = "Convex Decomposition" if convex_decomp else "Convex Hull"
+    cfg.allow_self_collision = False
+    cfg.joint_drive_type = "force"
+    cfg.joint_target_type = "position"
+    cfg.override_joint_stiffness = 1e6            # prepare_articulation overrides with the YAML gains anyway
+    cfg.override_joint_damping = 1e5
+    cfg.run_asset_transformer = False
+    cfg.run_multi_physics_conversion = False
+
+    out = URDFImporter(cfg).import_urdf()
+    if not out:
         raise RuntimeError(f"URDF import failed for {urdf_path}")
-    print(f"imported {name} -> {usd_path}")
-    return usd_path
+    print(f"imported {os.path.basename(urdf_path)} -> {out}")
+    return out
 
 def prepare_articulation(stage, root_path, kp=1e6, kd=1e5, max_force=1e5):
     """Makes an imported assembly controllable: one articulation root, and a position drive on every

@@ -1,19 +1,26 @@
-# KUKA KR210 L150 from the Isaac Sim asset library.
-# Everything here is a property of the robot. The mount pose lives in sim_config.py (ARM_POS / ARM_ROT).
+# Robot properties. Mount pose and task live in sim_config.py.
+# "dof order" = one value per joint, in the order dof_names prints at startup.
+
 name: kr210
-usd: /Isaac/Robots_Multiphysics/Kuka/KR210_L150/kr210_l150.usda
-root_prim: ""                     # sub-prim holding the articulation root, if not the reference root
-tool_link: tool0
-home_deg: [0, -90, 90, 0, 90, 0]  # in dof order: joint_a1 .. joint_a6
+usd: /Isaac/Robots_Multiphysics/Kuka/KR210_L150/kr210_l150.usda   # Isaac asset, local .usd, or robot.urdf in this folder
+# usd: my_robot.urdf
+
+urdf:                             # only used when usd is a .urdf
+  fixed_base: true                # weld base to the world
+  convex_decomp: false            # true = accurate but slow collision meshes
+
+root_prim: ""                     # sub-prim with the articulation root; "" = reference root
+tool_link: tool0                  # flange/tool link name in the USD
+home_deg: [0, -90, 90, 0, 90, 0]  # [deg] start pose, dof order
 
 control:
-  kp: 1.0e+7                      # drive stiffness (write exponents as 1.0e+6 so YAML parses a float)
-  kd: 1.0e+6                      # drive damping
-  max_tool_vel: 2.0               # [m/s] what the task is allowed to command
-  max_joint_vel_deg: [105, 107, 114, 179, 172, 219]   # datasheet, per joint, dof order
-  # max_effort: 1.0e+9            # optional drive force limit; the asset ships with no limit
+  kp: 1.0e+7                      # drive stiffness; too low = sags, too high = jitter (write 1.0e+7, not 1e7)
+  kd: 1.0e+6                      # drive damping, ~kp/10
+  max_tool_vel: 2.0               # [m/s] max commanded tool speed
+  max_joint_vel_deg: [105, 107, 114, 179, 172, 219]   # [deg/s] datasheet, dof order
+  # max_effort: 1.0e+9            # [N·m] optional drive force limit
 
 task:
-  reach: 3.1                      # [m]
-  standoff: 0.5                   # [m] (sim_config.STANDOFF is what the controller uses today)
-  tool_axis: [0, 0, 1]            # tool-frame axis that should point along TOOL_AIM (z out of the flange on KUKA)
+  reach: 3.1                      # [m] used for target clamp and workspace check
+  standoff: 0.5                   # [m] tool distance from riser surface
+  tool_axis: [0, 0, -1]            # tool-frame axis aligned with TOOL_AIM

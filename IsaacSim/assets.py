@@ -140,3 +140,20 @@ def add_default_lighting(stage):
     gp_light = stage.GetPrimAtPath("/World/defaultGroundPlane/SphereLight")
     if gp_light.IsValid():
         UsdGeom.Imageable(gp_light).MakeInvisible()
+
+def make_camera_body(stage, path, size=(0.04, 0.06, 0.03), lens_r=0.01, lens_len=0.015,
+                     color=(0.15, 0.15, 0.15)):
+    """A small box with a cylinder 'lens' on its +x face. Camera looks along +x, so place the
+    camera prim at x = size[0]/2 + lens_len so the body is not in the image."""
+    body = UsdGeom.Xform.Define(stage, path)
+    box = UsdGeom.Cube.Define(stage, path + "/box")
+    box.GetSizeAttr().Set(1.0)
+    UsdGeom.XformCommonAPI(box).SetScale(Gf.Vec3f(*size))
+    box.GetDisplayColorAttr().Set([Gf.Vec3f(*color)])
+    lens = UsdGeom.Cylinder.Define(stage, path + "/lens")
+    lens.GetAxisAttr().Set("X")
+    lens.GetRadiusAttr().Set(lens_r)
+    lens.GetHeightAttr().Set(lens_len)
+    UsdGeom.XformCommonAPI(lens).SetTranslate(Gf.Vec3d(size[0] / 2 + lens_len / 2, 0, 0))
+    lens.GetDisplayColorAttr().Set([Gf.Vec3f(0.05, 0.05, 0.05)])
+    return body.GetPrim()

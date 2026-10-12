@@ -1,0 +1,15 @@
+name: mas514
+usd: MAS514.urdf
+urdf:
+  fixed_base: true
+root_prim: ""
+tool_link: lidar_link
+home_deg: [0, 0]                  # right_wheel_joint, left_wheel_joint
+control:
+  kp: 1.0e+3
+  kd: 1.0e+2
+  max_tool_vel: 1.0
+  max_joint_vel_deg: [720, 720]
+task:
+  reach: 0.3
+  tool_axis: [0, 0, 1]
