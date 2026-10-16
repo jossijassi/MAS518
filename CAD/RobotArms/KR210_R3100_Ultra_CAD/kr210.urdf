@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<robot name="kr210_r3100_ultra">
+  <link name="base_link">
+    <inertial>
+      <mass value="300"/>
+      <inertia ixx="15.000" iyy="15.000" izz="15.000" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="meshes/base_link.stl" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="meshes/base_link.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="link_1">
+    <inertial>
+      <mass value="250"/>
+      <inertia ixx="12.500" iyy="12.500" izz="12.500" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="meshes/link_1.stl" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="meshes/link_1.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="link_2">
+    <inertial>
+      <mass value="180"/>
+      <inertia ixx="9.000" iyy="9.000" izz="9.000" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="meshes/link_2.stl" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="meshes/link_2.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="link_3">
+    <inertial>
+      <mass value="120"/>
+      <inertia ixx="6.000" iyy="6.000" izz="6.000" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="meshes/link_3.stl" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="meshes/link_3.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="link_4">
+    <inertial>
+      <mass value="60"/>
+      <inertia ixx="3.000" iyy="3.000" izz="3.000" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="meshes/link_4.stl" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="meshes/link_4.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="link_5">
+    <inertial>
+      <mass value="20"/>
+      <inertia ixx="1.000" iyy="1.000" izz="1.000" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="meshes/link_5.stl" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="meshes/link_5.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="link_6">
+    <inertial>
+      <mass value="5"/>
+      <inertia ixx="0.250" iyy="0.250" izz="0.250" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="meshes/link_6.stl" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="meshes/link_6.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+  <link name="tool0"/>
+  <joint name="joint_a1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <origin xyz="0 0 0.675" rpy="0 0 0"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-3.2289" upper="3.2289" effort="10000.0" velocity="1.8326"/>
+  </joint>
+  <joint name="joint_a2" type="revolute">
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <origin xyz="0.35 0 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-2.4435" upper="0.0873" effort="10000.0" velocity="1.8675"/>
+  </joint>
+  <joint name="joint_a3" type="revolute">
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <origin xyz="0 0 1.15" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-2.0944" upper="2.7053" effort="10000.0" velocity="1.9897"/>
+  </joint>
+  <joint name="joint_a4" type="revolute">
+    <parent link="link_3"/>
+    <child link="link_4"/>
+    <origin xyz="0 0 -0.041" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="-6.1087" upper="6.1087" effort="10000.0" velocity="3.1241"/>
+  </joint>
+  <joint name="joint_a5" type="revolute">
+    <parent link="link_4"/>
+    <child link="link_5"/>
+    <origin xyz="1.6 0 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-2.1817" upper="2.1817" effort="10000.0" velocity="3.0020"/>
+  </joint>
+  <joint name="joint_a6" type="revolute">
+    <parent link="link_5"/>
+    <child link="link_6"/>
+    <origin xyz="0.215 0 0" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="-6.1087" upper="6.1087" effort="10000.0" velocity="3.8223"/>
+  </joint>
+  <joint name="joint_a6-tool0" type="fixed">
+    <parent link="link_6"/>
+    <child link="tool0"/>
+    <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+  </joint>
+</robot>
