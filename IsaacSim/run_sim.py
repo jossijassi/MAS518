@@ -1,0 +1,75 @@
+"""Entry point: builds the scene, then runs the sense -> track -> control -> draw loop.
+Run from the Isaac Sim folder:  ./python.sh run_sim.py
+All settings live in sim_config.py; robot-specific values in robots/<name>.yaml."""
+from isaacsim import SimulationApp
+app = SimulationApp({"headless": False})
+
+import numpy as np
+import omni.kit.app
+import omni.timeline
+
+ext_mgr = omni.kit.app.get_app().get_extension_manager()
+ext_mgr.set_extension_enabled_immediate("isaacsim.sensors.rtx.nodes", True)
+ext_mgr.set_extension_enabled_immediate("omni.physx.ui", True)          # Create/Add > Physics menus
+
+import sim_config as C
+import scene
+from riser_motion import RiserMotion
+from lidar_io import LidarReader
+from riser_tracker import RiserTracker
+from arm_control import ArmController
+from viz import Drawer
+
+# ---------------- build ----------------
+world, ctx = scene.build()
+riser = RiserMotion(ctx.stage)
+lidar = LidarReader(ctx.lidar)
+tracker = RiserTracker(ctx.riser_radius, init_xy=(0.0, 0.0), gate_r=C.GATE_R,
+                       trail_sec=C.TRAIL_SEC, pred_sec=C.PRED_SEC)
+arm = ArmController(ctx, world)
+drawer = Drawer(ctx.riser_radius)
+print(f"riser radius: {ctx.riser_radius:.3f} m")
+
+# ---------------- start ----------------
+world.reset()
+omni.timeline.get_timeline_interface().play()
+arm.initialize()                        # must come after world.reset()
+dt = world.get_physics_dt()
+
+# ---------------- loop ----------------
+est = None
+frame = 0
+while app.is_running():
+    world.step(render=True)
+    frame += 1
+    t = world.current_time
+
+    truth_xy = riser.update(t)          # ground truth - only used for drawing and error reporting
+
+    scan = lidar.read()
+    if scan is None:
+        if frame % 60 == 0:
+            print("no lidar data yet")
+        continue
+
+    if scan.new:                        # tracker runs once per new scan, not once per render frame
+        new_est = tracker.update(t, scan.hits_world[:, :2], scan.origin[:2])
+        if new_est is not None:
+            est = new_est
+    pred_pts = tracker.predict(t)
+
+    arm_out = arm.step(t, est, pred_pts, mode=C.ARM_MODE)
+
+    drawer.frame_update(t, dt, scan, tracker, truth_xy, est, pred_pts, arm, arm_out)
+
+    if C.DBG and frame % 60 == 0:
+        if est is None:
+            print(f"t={t:6.1f}s  no estimate  {tracker.stats}")
+        else:
+            err = np.linalg.norm(est - truth_xy)
+            te = f"  tool_err={arm_out.tool_err*100:.1f} cm" if arm_out.tool_err is not None else ""
+            rms = f"{tracker.last_rms*100:.1f}" if tracker.last_rms is not None else "-"
+            print(f"t={t:6.1f}s  true=({truth_xy[0]:+.2f},{truth_xy[1]:+.2f})  "
+                  f"est=({est[0]:+.2f},{est[1]:+.2f})  err={err*100:.1f} cm  rms={rms} cm{te}  {tracker.stats}")
+
+app.close()
