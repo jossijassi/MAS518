@@ -48,6 +48,7 @@ WATCH_POS    = (0.0, 2.2, 1.2)     # [m] watch: where the tool is held
 WATCH_LOOK   = (0.0, 0.0, 0.125)   # [m] watch: what the camera points at
 TOOL_Z       = 1.5                      # tool height above deck [m]
 STANDOFF     = 0.5                      # distance from riser surface to tool [m]
+TOOL_AIM     = (0.0, -1.0, 0.0)         # track: tool axis direction in world (base at +y -> aim at the riser)
 IK_W_ROT     = 1.0
 IK_K_POSTURE = 0.05                     # nullspace pull toward home per frame
 IK_LAMBDA    = 0.05                     # damping for the least-squares IK
@@ -77,4 +78,12 @@ CAM_RES      = (640, 480)
 CAM_HZ       = 20
 CAM_HFOV_DEG = 70.0                # horizontal field of view
 CAM_WINDOW   = True
-DBG          = True
+
+# ---------------- ROS 2 ----------------
+# publishes /lidar/points, /tf, /clock, camera and ground truth; run ros2/riser_estimator_node.py
+ROS2_ENABLE     = True
+ROS_WORLD_FRAME = "well_center"
+ROS_LIDAR_FRAME = "lidar"
+ROS_CAM_FRAME   = "tool_camera_optical"
+ROS_LIDAR_TOPIC = "/lidar/points"
+ROS_CAM_TOPIC   = "/tool_camera"

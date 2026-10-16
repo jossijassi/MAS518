@@ -57,6 +57,11 @@ riser_tracker.py  pure numpy: background mask, clustering, circle fit, Kalman fi
 arm_control.py    arm modes and damped-least-squares IK (Jacobian from PhysX)
 viz.py            everything drawn with debug_draw (beams, ghost riser, trails, targets)
 robots.py         robot registry: loads <ROBOT_DIR>/<robot>/*.yaml, URDF import, drive setup
+tool_camera.py    camera on the tool link (housing model, RGB read, axis for watch mode)
+pointcloud.py     pure numpy: PointCloud2 pack/unpack, LaserScan -> points, quaternions
+ros2_io.py        publishes lidar, camera, TF, clock and ground truth to ROS 2 (inside Isaac Sim)
+ros2/riser_estimator_node.py   ROS 2 node: point cloud -> riser center on /riser/position
+tests/test_offline_pipeline.py offline check of the cloud -> estimate chain (no Isaac Sim / ROS)
 ```
 
 `riser_tracker.py` has no Isaac Sim dependency and can be reused unchanged in a ROS 2 node.
@@ -83,8 +88,11 @@ The arm base is at `ARM_POS` / `ARM_ROT`. Both are set in `sim_config.py`.
 | `R_MAX`, `T_MIN`, `T_MAX`, `SEED` | riser motion: max offset, periods, random seed |
 | `LIDAR_POS`, `LIDAR_ROT`, `FOV_DEG` | lidar mount and simulated field of view |
 | `ROBOT`, `ARM_POS`, `ARM_ROT` | which robot folder to load, and where the base stands |
-| `ARM_MODE` | `home` (hold home pose), `test` (swing joint 1), `track` (follow the riser) |
-| `TOOL_Z`, `STANDOFF`, `TOOL_AIM`, `USE_PRED` | tool height, distance from riser surface, tool axis direction, follow prediction or estimate |
+| `ARM_MODE` | `home` (hold home pose), `test` (swing joint 1), `track` (follow the riser), `watch` (aim the camera) |
+| `TOOL_Z`, `STANDOFF`, `TOOL_AIM`, `LEAD_SEC` | tool height, distance from riser surface, tool axis direction, how far ahead on the prediction to aim |
+| `ARM_MODE = "watch"`, `WATCH_POS`, `WATCH_LOOK` | hold the tool camera at a point, looking at another |
+| `CAM_*` | tool camera mount, resolution, rate, field of view, viewer window |
+| `ROS2_ENABLE`, `ROS_*` | publish to ROS 2, frame and topic names |
 | `IK_LAMBDA`, `IK_W_ROT`, `IK_K_POSTURE` | IK damping, orientation weight, nullspace pull toward home |
 | `TRAIL_SEC`, `PRED_SEC`, `GATE_R` | tracker history, prediction horizon, candidate gate |
 | `LIDAR_ROTATING_VIEW`, `DBG` | show rotating sweep instead of full scan; print status once per second |
@@ -136,6 +144,50 @@ merged, so a flange attached with a fixed joint ends up inside its parent link.
 
 Getting a URDF: `sw2urdf` (SolidWorks add-in) or `onshape-to-robot` (name the revolute mates
 `dof_<name>` in Onshape). Export in meters.
+
+## ROS 2
+
+With `ROS2_ENABLE = True` the simulation publishes its sensors, and the riser center is estimated
+by a separate ROS 2 node, the same way it would run on the real rig:
+
+```
+Isaac Sim (run_sim.py)                         riser_estimator_node.py
+  /lidar/points  PointCloud2, frame lidar  ──►   tf2: lidar -> well_center
+  /tf_static     well_center -> lidar            RiserTracker (mask, clusters, circle fit, Kalman)
+  /tf            well_center -> tool_camera ──►  /riser/position        PointStamped (well_center)
+  /tool_camera/image_raw, camera_info            /riser/velocity        Vector3Stamped
+  /clock, /riser/ground_truth (evaluation only)  /riser/predicted_path  Path
+                                                 /riser/status          String (JSON diagnostics)
+```
+
+Terminal 1 (simulation). Isaac Sim 6 on Ubuntu 24.04 uses ROS 2 Jazzy. Either source the system
+install, or use the libraries bundled with Isaac Sim:
+
+```bash
+source /opt/ros/jazzy/setup.bash          # or, without a system install:
+# export ROS_DISTRO=jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/isaacsim/exts/isaacsim.ros2.core/jazzy/lib
+cd ~/MAS518/IsaacSim && ~/isaacsim/python.sh run_sim.py
+```
+
+The ROS variables must be set before Isaac Sim starts; enabling the bridge inside a running app
+without them lets `rclpy` import while the bridge libraries fail to load.
+
+Terminal 2 (estimator):
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ~/MAS518/IsaacSim && python3 ros2/riser_estimator_node.py --ros-args -p use_sim_time:=true
+ros2 topic echo /riser/position            # terminal 3; compare with /riser/ground_truth
+```
+
+Node parameters: `input_topic`, `input_type` (`pointcloud` or `laserscan`, the real RPLIDAR driver
+publishes `LaserScan` on `/scan`), `target_frame`, `riser_radius`, `gate_r`, `pred_sec`, `max_rms`,
+`min_pts`, `sigma_jerk`, `z_min`/`z_max` (height band, for a 3D lidar). On the real rig, publish the
+lidar mount with `ros2 run tf2_ros static_transform_publisher` instead of the simulation's `/tf_static`.
+
+`python3 tests/test_offline_pipeline.py` checks the cloud -> estimate chain with a synthetic lidar
+and needs only numpy.
 
 ## Visualization legend
 

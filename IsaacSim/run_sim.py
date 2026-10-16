@@ -13,6 +13,9 @@ ext_mgr.set_extension_enabled_immediate("isaacsim.sensors.rtx.nodes", True)
 ext_mgr.set_extension_enabled_immediate("omni.physx.ui", True)          # Create/Add > Physics menus
 
 import sim_config as C
+if C.ROS2_ENABLE:                       # must be enabled before rclpy is imported
+    ext_mgr.set_extension_enabled_immediate("isaacsim.ros2.bridge", True)
+
 import scene
 from riser_motion import RiserMotion
 from lidar_io import LidarReader
@@ -34,6 +37,10 @@ if cam:
     arm.watch_axis = cam.axis_in_tool()             # watch mode aims the camera, not the flange
     print(f"  camera axis in tool frame: {np.round(arm.watch_axis, 2)}")
 print(f"riser radius: {ctx.riser_radius:.3f} m")
+ros = None
+if C.ROS2_ENABLE:
+    from ros2_io import SimRosPublisher
+    ros = SimRosPublisher(cam)
 
 # ---------------- start ----------------
 world.reset()
@@ -52,6 +59,9 @@ while app.is_running():
     t = world.current_time
 
     truth_xy = riser.update(t)          # ground truth - only used for drawing and error reporting
+    if ros:
+        ros.publish_clock(t)
+        ros.publish_truth(t, truth_xy)
 
     scan = lidar.read()
     if scan is None:
@@ -60,6 +70,8 @@ while app.is_running():
         continue
 
     if scan.new:                        # tracker runs once per new scan, not once per render frame
+        if ros:
+            ros.publish_scan(t, scan)
         new_est = tracker.update(t, scan.hits_world[:, :2], scan.origin[:2])
         if new_est is not None:
             est = new_est
@@ -67,6 +79,8 @@ while app.is_running():
 
     arm_out = arm.step(t, est, pred_pts, mode=C.ARM_MODE)
     img = cam.read() if cam else None   # HxWx3 uint8, None until the first frame
+    if ros:
+        ros.publish_camera(t, img)
 
     drawer.frame_update(t, dt, scan, tracker, truth_xy, est, pred_pts, arm, arm_out)
 
@@ -81,4 +95,6 @@ while app.is_running():
             print(f"t={t:6.1f}s  true=({truth_xy[0]:+.2f},{truth_xy[1]:+.2f})  "
                   f"est=({est[0]:+.2f},{est[1]:+.2f})  err={err*100:.1f} cm  rms={rms} cm{te}  {tracker.stats}")
 
+if ros:
+    ros.shutdown()
 app.close()
