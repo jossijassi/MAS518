@@ -25,7 +25,7 @@ vis = fullfile(fileparts(mfilename('fullpath')), '..', '..', 'CAD', 'RobotArms',
 %% ------------------------------------------------------------------------
 %  Base1
 %  ------------------------------------------------------------------------
-Base1.Filepath          = fullfile(vis, 'Base1.STEP');
+Base1.Filepath          = fullfile(vis, 'Base1.STL');
 
 Base1.B1_B2_C           = [0, 0, 255.600];      % [mm]  -> Base2 connection
 Base1.B1_B2_R           = [0, 0, 0];            % [deg] -> Base2 connection
@@ -39,7 +39,7 @@ Base1.Secondary_inertia = [29487923.00, 763143957.09, -8671059.56];         % [g
 %% ------------------------------------------------------------------------
 %  Base2
 %  ------------------------------------------------------------------------
-Base2.Filepath          = fullfile(vis, 'Base2.STEP');
+Base2.Filepath          = fullfile(vis, 'Base2.STL');
 
 Base2.B2_A1_C           = [350.000, 10.000, 449.400];     % [mm]  -> Arm1 connection
 Base2.B2_A1_R           = [90, 0, 0];                     % [deg] -> Arm1 connection
@@ -56,7 +56,7 @@ Base2.Secondary_inertia = [-737464825.54, -548811313.48, -293257320.78];    % [g
 %% ------------------------------------------------------------------------
 %  Arm1
 %  ------------------------------------------------------------------------
-Arm1.Filepath           = fullfile(vis, 'Arm1.STEP');
+Arm1.Filepath           = fullfile(vis, 'Arm1.STL');
 
 Arm1.A1_A2_C            = [1350.000, 0, 188.000];   % [mm]  -> Arm2 connection
 Arm1.A1_A2_R            = [0, 0, 0];                % [deg] -> Arm2 connection
@@ -73,7 +73,7 @@ Arm1.Secondary_inertia  = [45239706.22, -2243632326.00, 11402481.22];       % [g
 %% ------------------------------------------------------------------------
 %  Arm2
 %  ------------------------------------------------------------------------
-Arm2.Filepath           = fullfile(vis, 'Arm2.STEP');
+Arm2.Filepath           = fullfile(vis, 'Arm2.STL');
 
 Arm2.A2_A3_C            = [962.000, -41.000, -178.000];  % [mm]  -> Arm3 connection
 Arm2.A2_A3_R            = [0, 90, 0];                    % [deg] -> Arm3 connection
@@ -87,7 +87,7 @@ Arm2.Secondary_inertia  = [219258203.45, -188217770.39, 3439758.85];        % [g
 %% ------------------------------------------------------------------------
 %  Arm3
 %  ------------------------------------------------------------------------
-Arm3.Filepath           = fullfile(vis, 'Arm3.STEP');
+Arm3.Filepath           = fullfile(vis, 'Arm3.STL');
 
 Arm3.A3_A4_C            = [44.500, 0, 438.000];  % [mm]  -> Arm4 connection
 Arm3.A3_A4_R            = [0, -90, 0];           % [deg] -> Arm4 connection
@@ -101,7 +101,7 @@ Arm3.Secondary_inertia  = [-112.11, -1554280.33, -17878.70];                % [g
 %% ------------------------------------------------------------------------
 %  Arm4
 %  ------------------------------------------------------------------------
-Arm4.Filepath           = fullfile(vis, 'Arm4.STEP');
+Arm4.Filepath           = fullfile(vis, 'Arm4.STL');
 
 Arm4.A4_TA_C            = [213.000, 0, 44.500];  % [mm]  -> ToolArm connection
 Arm4.A4_TA_R            = [0, 90, 0];            % [deg] -> ToolArm connection
@@ -115,7 +115,7 @@ Arm4.Secondary_inertia  = [18828.03, -27147617.91, -14688.22];              % [g
 %% ------------------------------------------------------------------------
 %  ToolArm
 %  ------------------------------------------------------------------------
-ToolArm.Filepath          = fullfile(vis, 'ToolArm.STEP');
+ToolArm.Filepath          = fullfile(vis, 'ToolArm.STL');
 
 ToolArm.TA_T_C            = [0, 0, 27.000];     % [mm]  -> Tool connection
 ToolArm.TA_T_R            = [0, 0, 0];          % [deg] -> Tool connection
@@ -124,6 +124,102 @@ ToolArm.Mass              = 577.65;             % [g]
 ToolArm.Mass_center       = [-0.03, 0.04, 12.43];                           % [mm]
 ToolArm.Primary_inertia   = [1842980.25, 1839897.67, 3601270.42];           % [g*mm^2]
 ToolArm.Secondary_inertia = [32.25, -163.28, 79.70];                        % [g*mm^2]
+
+
+%% ------------------------------------------------------------------------
+%  Revolute Joint Base1-Base2
+%  ------------------------------------------------------------------------
+R_B1B2.tau_c              = 1; %[s]
+R_B1B2.tau_max            = 1; %[N*m]
+
+R_B1B2.theta_Kp           = 1; %[1/s]
+R_B1B2.theta_Ki           = 1; %[1/s]
+R_B1B2.theta_Kd           = 1; %[1/s]
+
+R_B1B2.omega_Kp           = 1; %[N*m*s/rad]
+R_B1B2.omega_Ki           = 1; %[N*m*s/rad]
+R_B1B2.omega_Kd           = 1; %[N*m*s/rad]
+R_B1B2.omega_max          = 1; %[rad/s]
+
+
+%% ------------------------------------------------------------------------
+%  Revolute Joint Base2-Arm1
+%  ------------------------------------------------------------------------
+R_B2A1.tau_c              = 1; %[s]
+R_B2A1.tau_max            = 1; %[N*m]
+
+R_B2A1.theta_Kp           = 1; %[1/s]
+R_B2A1.theta_Ki           = 1; %[1/s]
+R_B2A1.theta_Kd           = 1; %[1/s]
+
+R_B2A1.omega_Kp           = 1; %[N*m*s/rad]
+R_B2A1.omega_Ki           = 1; %[N*m*s/rad]
+R_B2A1.omega_Kd           = 1; %[N*m*s/rad]
+R_B2A1.omega_max          = 1; %[rad/s]
+
+
+%% ------------------------------------------------------------------------
+%  Revolute Joint Arm1-Arm2
+%  ------------------------------------------------------------------------
+R_A1A2.tau_c              = 1; %[s]
+R_A1A2.tau_max            = 1; %[N*m]
+
+R_A1A2.theta_Kp           = 1; %[1/s]
+R_A1A2.theta_Ki           = 1; %[1/s]
+R_A1A2.theta_Kd           = 1; %[1/s]
+
+R_A1A2.omega_Kp           = 1; %[N*m*s/rad]
+R_A1A2.omega_Ki           = 1; %[N*m*s/rad]
+R_A1A2.omega_Kd           = 1; %[N*m*s/rad]
+R_A1A2.omega_max          = 1; %[rad/s]
+
+
+%% ------------------------------------------------------------------------
+%  Revolute Joint Arm2-Arm3
+%  ------------------------------------------------------------------------
+R_A2A3.tau_c              = 1; %[s]
+R_A2A3.tau_max            = 1; %[N*m]
+
+R_A2A3.theta_Kp           = 1; %[1/s]
+R_A2A3.theta_Ki           = 1; %[1/s]
+R_A2A3.theta_Kd           = 1; %[1/s]
+
+R_A2A3.omega_Kp           = 1; %[N*m*s/rad]
+R_A2A3.omega_Ki           = 1; %[N*m*s/rad]
+R_A2A3.omega_Kd           = 1; %[N*m*s/rad]
+R_A2A3.omega_max          = 1; %[rad/s]
+
+
+%% ------------------------------------------------------------------------
+%  Revolute Joint Arm3-Arm4
+%  ------------------------------------------------------------------------
+R_A3A4.tau_c              = 1; %[s]
+R_A3A4.tau_max            = 1; %[N*m]
+
+R_A3A4.theta_Kp           = 1; %[1/s]
+R_A3A4.theta_Ki           = 1; %[1/s]
+R_A3A4.theta_Kd           = 1; %[1/s]
+
+R_A3A4.omega_Kp           = 1; %[N*m*s/rad]
+R_A3A4.omega_Ki           = 1; %[N*m*s/rad]
+R_A3A4.omega_Kd           = 1; %[N*m*s/rad]
+R_A3A4.omega_max          = 1; %[rad/s]
+
+
+%% ------------------------------------------------------------------------
+%  Revolute Joint Arm4-ToolArm
+%  ------------------------------------------------------------------------
+R_A4TA.tau_c              = 1; %[s]
+R_A4TA.tau_max            = 1; %[N*m]
+
+R_A4TA.theta_Kp           = 1; %[1/s]
+R_A4TA.theta_Ki           = 1; %[1/s]
+R_A4TA.theta_Kd           = 1; %[1/s]
+
+R_A4TA.omega_Kp           = 1; %[N*m*s/rad]
+R_A4TA.omega_Ki           = 1; %[N*m*s/rad]
+R_A4TA.omega_Kd           = 1; %[N*m*s/rad]
+R_A4TA.omega_max          = 1; %[rad/s]
 
 
 %% Check that all geometry files exist
