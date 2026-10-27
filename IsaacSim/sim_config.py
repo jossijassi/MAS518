@@ -18,8 +18,13 @@ WELL_Z0   = 0.0                         # well center STL origin compensation
 ARM_POS   = (0.0, 3.5, 0.25)
 ARM_ROT   = (0, 0, -90)                 # roll, pitch, yaw
 
+# ---------------- ROS 2 ----------------
+ARM_SOURCE = "ros"    # "ros": joint angles from ROS 2 | "fixed": TOOLTIP_TARGET via IK | "riser": follow the riser via IK | "none": stay home
+ROS_ENABLE = True
+ROS_JOINT_COMMAND_TOPIC = "/{robot}/joint_command"  # {robot} = name from the robot YAML
+ROS_JOINT_STATE_TOPIC   = "/{robot}/joint_states"
+
 # ---------------- arm: where the tooltip should be ----------------
-TOOLTIP_SOURCE = "none"        # "fixed": TOOLTIP_TARGET | "riser": STANDOFF outside the tracked riser | "none": stay home
 TOOLTIP_TARGET = (0.0, 1.5, 1.5)  # [m] world, used when TOOLTIP_SOURCE == "fixed"
 TOOL_Z   = 1.5                  # [m] tooltip height when following the riser
 STANDOFF = 0.5                  # [m] gap between riser surface and tooltip, on the arm's side
@@ -166,7 +171,7 @@ CAM_UP_IN_CAMERA      = (0, 1, 0)       # axis that is the top of the image
 
 TOOL_CAM_ENABLE = True                  # on the arm; its view direction defines the arm's tool axis
 TOOL_CAM_OFFSET = (0.0, 0.2, 0.0)       # housing position in the tool frame [m]
-TOOL_CAM_ROT    = (-90.0, 0.0, 0.0)     # housing rotation in the tool frame [deg]
+TOOL_CAM_ROT    = (-70.0, 0.0, 0.0)     # housing rotation in the tool frame [deg]
 TOOL_CAM_HFOV   = 70.0                  # horizontal field of view [deg]
 TOOL_CAM_WINDOW = TOOL_CAM_ENABLE
 TOOL_CAM_LINK = "Geometry/Base1/Base2/Arm1/Arm2/Arm3/Arm4/ToolArm/TA_T"   # prim path under the robot root; None = the tool link

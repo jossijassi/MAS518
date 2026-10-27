@@ -21,6 +21,7 @@ import sim_config as config
 from robots import write_lula_description
 
 
+
 def rotation_from_quaternion(quaternion_wxyz):
     """3x3 rotation matrix from a [w, x, y, z] quaternion."""
     w, x, y, z = quaternion_wxyz
@@ -93,6 +94,10 @@ class ArmMover:
     def go_home(self):
         self.drives.apply_action(self._home_action())
 
+    def move_joints_to(self, joint_positions_rad):
+        """Commands the joints directly (one value per dof, in dof order). No IK involved."""
+        from isaacsim.core.utils.types import ArticulationAction
+        self.drives.apply_action(ArticulationAction(joint_positions=np.asarray(joint_positions_rad, dtype=float)))
     # ---------------------------------------------------------------- readouts
     def tooltip_position(self):
         """World position of the tool link origin, from physics."""

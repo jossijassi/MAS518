@@ -110,28 +110,25 @@ def make_rig_camera(ctx):
                          rot_xyz_deg=(0, 0, 0),
                          window_title="RigCam")
 
-def dock_camera_windows(titles, next_to="Console"):
-    """Docks the camera windows as tabs in the same area as `next_to`, side by side.
-    Runs on the next app update, because a window can only be docked after it has been drawn once."""
+def dock_camera_windows(titles, next_to="Console", width_fraction=0.35):
+    """Docks the camera windows in a row next to `next_to`: the first one to the right of it, taking
+    `width_fraction` of the width, the others as tabs in the same group. Called after the windows exist."""
     import omni.kit.app
-
-    def do_dock(_event):
-        anchor = ui.Workspace.get_window(next_to)
-        previous = None
-        for title in titles:
-            window = ui.Workspace.get_window(title)
-            if window is None or anchor is None:
-                continue
-            if previous is None:
-                window.dock_in(anchor, ui.DockPosition.SAME)           # first: a tab next to Console
-            else:
-                window.dock_in(previous, ui.DockPosition.RIGHT, 0.5)   # next ones: to the right of the previous
-            previous = window
-        global _dock_subscription
-        _dock_subscription = None                                      # one-shot
-
-    global _dock_subscription
-    _dock_subscription = omni.kit.app.get_app().get_update_event_stream().create_subscription_to_pop(do_dock)
+    app = omni.kit.app.get_app()
+    for _ in range(2):                         # viewport windows are created on the next updates
+        app.update()
+    anchor = ui.Workspace.get_window(next_to)
+    first_window = None
+    for title in titles:
+        window = ui.Workspace.get_window(title)
+        if window is None or anchor is None:
+            print(f"  dock: window '{title}' or '{next_to}' not found")
+            continue
+        if first_window is None:
+            window.dock_in(anchor, ui.DockPosition.RIGHT, width_fraction)
+            first_window = window
+        else:
+            window.dock_in(first_window, ui.DockPosition.SAME)
 
 
 _dock_subscription = None

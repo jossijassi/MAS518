@@ -48,6 +48,7 @@ from clamps import ClampInventory
 from cameras import make_tool_camera, make_rig_camera, dock_camera_windows
 from viz import Drawer
 from plots import LivePlots, RiserXYPlot
+from ros_bridge import RosJointBridge
 
 # ---------------- build the scene and the modules ----------------
 world, ctx = scene.build()
@@ -71,6 +72,7 @@ print(f"riser radius: {ctx.riser_radius:.3f} m")
 world.reset()
 omni.timeline.get_timeline_interface().play()
 arm.initialize()                        # needs physics running
+ros = RosJointBridge(ctx.spec.name, ctx.arm.dof_names) if config.ROS_ENABLE else None
 clamps.initialize()
 if tool_camera:
     tool_camera.initialize(config.TOOL_CAM_HFOV, config.TOOL_CAM_WINDOW)
@@ -83,9 +85,9 @@ dt = world.get_physics_dt()
 
 def tooltip_target(estimate_xy, riser_radius):
     """Where the tooltip should be this frame, or None to leave the arm alone."""
-    if config.TOOLTIP_SOURCE == "fixed":
+    if config.ARM_SOURCE == "fixed":
         return np.asarray(config.TOOLTIP_TARGET, dtype=float)
-    if config.TOOLTIP_SOURCE == "riser" and estimate_xy is not None:
+    if config.ARM_SOURCE == "riser" and estimate_xy is not None:
         toward_base = np.asarray(config.ARM_POS[:2], dtype=float) - estimate_xy
         toward_base /= np.linalg.norm(toward_base) + 1e-9
         xy = estimate_xy + toward_base * (riser_radius + config.STANDOFF)
@@ -121,18 +123,30 @@ while app.is_running():
     predicted_path = tracker.predict(t)                       # None until locked, or when stale
     estimate_xy = None if predicted_path is None else predicted_path[0]
 
-    # 4. arm: one point in, joints out
-    target = tooltip_target(estimate_xy, ctx.riser_radius)
-    if target is not None:
-        arm.move_tooltip_to(target)
+
+    # 4. arm: joint angles from ROS 2, or a tooltip point through the IK, depending on ARM_SOURCE
+    target = None
+    if ros:
+        ros.spin_once()                          # receive whatever has arrived on the topics
+    if config.ARM_SOURCE == "ros":
+        joint_targets = ros.latest_joint_targets() if ros else None
+        if joint_targets is not None:            # None until the first command message
+            arm.move_joints_to(joint_targets)
+    else:                                        # "fixed" / "riser" / "none"
+        target = tooltip_target(estimate_xy, ctx.riser_radius)
+        if target is not None:
+            arm.move_tooltip_to(target)
+
     tooltip = arm.tooltip_position()
     tool_track.append((t, *tooltip))
     tool_track = [row for row in tool_track if row[0] > t - config.TRAIL_SEC]
+    if ros:
+       ros.publish_joint_states(t, arm.joint_positions(), ctx.arm.get_joint_velocities())
     tool_err = float(np.linalg.norm(target - tooltip)) if target is not None else 0.0
 
     # 5. drawing, plots, status line
     arm_view = SimpleNamespace(tool_track=tool_track, tool_pos=lambda: tooltip)
-    arm_out = SimpleNamespace(target=target, aim=None, tool_err=tool_err, attached=False, phase=config.TOOLTIP_SOURCE)
+    arm_out = SimpleNamespace(target=target, aim=None, tool_err=tool_err, attached=False, phase=config.ARM_SOURCE)
     drawer.frame_update(t, dt, scan, tracker, truth_xy, estimate_xy, predicted_path, arm_view, arm_out, riser=riser)
     track_err_cm = np.linalg.norm(estimate_xy - truth_xy) * 100 if estimate_xy is not None else 0.0
     if plots:
@@ -156,6 +170,6 @@ while app.is_running():
             riser_text += f" part{active[0]}/{active[1]} clamp@{riser.clamp_world_z(t):.2f}"
         print(f"t={t:6.1f}s | {tracker_text} | {arm_text} | {riser_text}")
 
-if plots:
-    plots.close()
+if plots: plots.close()
+if ros: ros.close()
 app.close()
