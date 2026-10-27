@@ -1,6 +1,12 @@
-"""Entry point: builds the scene, then runs the sense -> track -> control -> draw loop.
+"""Entry point: builds the scene, then runs the sense -> track -> move -> draw loop.
 Run from the project folder:  ~/isaacsim/python.sh run_sim.py
-All settings live in sim_config.py; robot-specific values in <ROBOT_DIR>/<robot>/*.yaml."""
+All settings live in sim_config.py; robot-specific values in <ROBOT_DIR>/<robot>/*.yaml.
+
+The arm is driven by one call per frame: arm.move_tooltip_to((x, y, z)). Where that point comes
+from is decided by TOOLTIP_SOURCE in sim_config:
+    "fixed"   TOOLTIP_TARGET
+    "riser"   STANDOFF outside the tracked riser, at TOOL_Z
+    "none"    the arm stays in its home pose"""
 from isaacsim import SimulationApp
 
 
@@ -37,12 +43,11 @@ import scene
 from riser_motion import RiserMotion
 from lidar_io import LidarReader
 from riser_tracker import RiserTracker
-from arm_control import ArmController
+from arm_mover import ArmMover
 from clamps import ClampInventory
-from mission import Mission
 from cameras import make_tool_camera, make_rig_camera, dock_camera_windows
 from viz import Drawer
-from plots import LivePlots
+from plots import LivePlots, RiserXYPlot
 
 # ---------------- build the scene and the modules ----------------
 world, ctx = scene.build()
@@ -50,18 +55,16 @@ riser = RiserMotion(ctx.stage, add_part_fn=ctx.add_riser_part)       # "nature":
 lidar = LidarReader(ctx.lidar)                                         # sensor
 tracker = RiserTracker(ctx.riser_radius, init_xy=(0.0, 0.0), gate_r=config.GATE_R,
                        trail_sec=config.TRAIL_SEC, pred_sec=config.PRED_SEC)   # estimator
-arm = ArmController(ctx, world)                                        # controller
+arm = ArmMover(ctx, world)                                             # moves the tooltip to a point
 clamps = ClampInventory(ctx.stage, ctx.clamp_paths)                    # which clamp is where
-mission = Mission(arm, clamps, riser)                                  # the task sequence
 drawer = Drawer(ctx.riser_radius)
 
 tool_camera = make_tool_camera(ctx) if config.TOOL_CAM_ENABLE else None     # before world.reset()
 rig_camera = make_rig_camera(ctx) if config.RIG_CAM_ENABLE else None
-if tool_camera:
-    arm.set_tool_frame(tool_camera.axis_in_parent(), tool_camera.up_in_parent())   # camera = the tool's head
 
-plots = LivePlots([("pos_err [cm]", 0, 20), ("aim_err [deg]", 0, 30), ("track_err [cm]", 0, 10)],
+plots = LivePlots([("tool_err [cm]", 0, 50), ("track_err [cm]", 0, 10)],
                   csv_path=config.PLOTS_CSV) if config.PLOTS_ENABLE else None
+riser_xy_plot = RiserXYPlot(ctx.riser_radius, range_m=config.XY_PLOT_RANGE) if config.XY_PLOT_ENABLE else None
 print(f"riser radius: {ctx.riser_radius:.3f} m")
 
 # ---------------- start physics ----------------
@@ -77,9 +80,22 @@ dock_camera_windows([title for title, enabled in (("ToolCam", config.TOOL_CAM_WI
                                                   ("RigCam", config.RIG_CAM_WINDOW)) if enabled])
 dt = world.get_physics_dt()
 
+
+def tooltip_target(estimate_xy, riser_radius):
+    """Where the tooltip should be this frame, or None to leave the arm alone."""
+    if config.TOOLTIP_SOURCE == "fixed":
+        return np.asarray(config.TOOLTIP_TARGET, dtype=float)
+    if config.TOOLTIP_SOURCE == "riser" and estimate_xy is not None:
+        toward_base = np.asarray(config.ARM_POS[:2], dtype=float) - estimate_xy
+        toward_base /= np.linalg.norm(toward_base) + 1e-9
+        xy = estimate_xy + toward_base * (riser_radius + config.STANDOFF)
+        return np.array([xy[0], xy[1], config.TOOL_Z])
+    return None
+
+
 # ---------------- main loop ----------------
 estimate_xy = None                      # tracker's riser position, propagated to the current time
-lock_start_time = None                  # when the tracker last acquired the riser
+tool_track = []                         # (t, x, y, z) of the tooltip, for drawing
 frame = 0
 while app.is_running():
     world.step(render=True)
@@ -87,10 +103,10 @@ while app.is_running():
     t = world.current_time
 
     # 1. nature
-    truth_xy = riser.update(t)          # ground truth: only for drawing, error reporting and (for now) clamp z
+    truth_xy = riser.update(t)          # ground truth: only for drawing and error reporting
     clamps.update()                     # carried / mounted clamps follow their carrier
 
-    # 2. sensor
+    # 2. sensors
     scan = lidar.read()
     if scan is None:
         if frame % 60 == 0:
@@ -104,32 +120,25 @@ while app.is_running():
         tracker.update(t, scan.hits_world[:, :2], scan.origin[:2])
     predicted_path = tracker.predict(t)                       # None until locked, or when stale
     estimate_xy = None if predicted_path is None else predicted_path[0]
-    if estimate_xy is None:
-        lock_start_time = None
-    elif lock_start_time is None:
-        lock_start_time = t
-    tracking_stable = lock_start_time is not None and (t - lock_start_time) >= config.TRACK_STABLE_SEC
 
-    # 4. controller: either the mission sequence, or one of the single-purpose arm modes
-    if config.ARM_MODE == "mission":
-        phase = mission.step(t, estimate_xy, predicted_path, tracking_stable)
-        arm.record(t)
-        arm_out = SimpleNamespace(target=None, aim=None, tool_err=arm.position_error, attached=False, phase=phase)
-    else:
-        task = SimpleNamespace(tracking_stable=tracking_stable,
-                               riser_waiting=(riser.state == riser.WAIT),
-                               clamp_z=riser.clamp_world_z(t))
-        arm_out = arm.step(t, estimate_xy, predicted_path, task, mode=config.ARM_MODE)
-        if arm_out.attached and riser.state == riser.WAIT:
-            riser.clamp_done()
+    # 4. arm: one point in, joints out
+    target = tooltip_target(estimate_xy, ctx.riser_radius)
+    if target is not None:
+        arm.move_tooltip_to(target)
+    tooltip = arm.tooltip_position()
+    tool_track.append((t, *tooltip))
+    tool_track = [row for row in tool_track if row[0] > t - config.TRAIL_SEC]
+    tool_err = float(np.linalg.norm(target - tooltip)) if target is not None else 0.0
 
     # 5. drawing, plots, status line
-    drawer.frame_update(t, dt, scan, tracker, truth_xy, estimate_xy, predicted_path, arm, arm_out, riser=riser)
+    arm_view = SimpleNamespace(tool_track=tool_track, tool_pos=lambda: tooltip)
+    arm_out = SimpleNamespace(target=target, aim=None, tool_err=tool_err, attached=False, phase=config.TOOLTIP_SOURCE)
+    drawer.frame_update(t, dt, scan, tracker, truth_xy, estimate_xy, predicted_path, arm_view, arm_out, riser=riser)
     track_err_cm = np.linalg.norm(estimate_xy - truth_xy) * 100 if estimate_xy is not None else 0.0
     if plots:
-        plots.update(t, {"pos_err [cm]": arm.position_error * 100,
-                         "aim_err [deg]": arm.aim_error_deg,
-                         "track_err [cm]": track_err_cm})
+        plots.update(t, {"tool_err [cm]": tool_err * 100, "track_err [cm]": track_err_cm})
+    if riser_xy_plot:
+       riser_xy_plot.update(estimate_xy, truth_xy)
 
     if config.DBG and frame % 60 == 0:
         if estimate_xy is None:
@@ -137,15 +146,14 @@ while app.is_running():
         else:
             rms = f"{tracker.last_rms * 100:.1f}" if tracker.last_rms is not None else "-"
             tracker_text = (f"true=({truth_xy[0]:+.2f},{truth_xy[1]:+.2f}) est=({estimate_xy[0]:+.2f},{estimate_xy[1]:+.2f}) "
-                            f"err={track_err_cm:.1f}cm rms={rms}cm stable={tracking_stable}")
+                            f"err={track_err_cm:.1f}cm rms={rms}cm")
         q_deg = np.round(np.degrees(arm.joint_positions())).astype(int).tolist()
-        arm_text = (f"arm[{arm_out.phase}] q={q_deg} ik_ok={arm.ik_converged} "
-                    f"pos_err={arm.position_error * 100:.1f}cm aim_err={arm.aim_error_deg:.1f}deg on={arm.seconds_on_target:.1f}s")
+        arm_text = (f"arm q={q_deg} ik_ok={arm.last_success} tooltip=({tooltip[0]:+.2f},{tooltip[1]:+.2f},{tooltip[2]:+.2f}) "
+                    f"tool_err={tool_err * 100:.1f}cm")
         active = riser.active
         riser_text = f"riser z={riser.z:+.2f} {riser.state}"
         if active is not None:
             riser_text += f" part{active[0]}/{active[1]} clamp@{riser.clamp_world_z(t):.2f}"
-        riser_text += f" clamps: shelf {len(clamps.on_shelf)} mounted {len(clamps.mounted)}"
         print(f"t={t:6.1f}s | {tracker_text} | {arm_text} | {riser_text}")
 
 if plots:

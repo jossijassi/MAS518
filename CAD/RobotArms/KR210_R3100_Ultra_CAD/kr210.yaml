@@ -2,19 +2,18 @@
 # "dof order" = one value per joint, in the order dof_names prints at startup.
 
 name: kr210
-usd: /Isaac/Robots_Multiphysics/Kuka/KR210_L150/kr210_l150.usda   # Isaac asset, local .usd, or robot.urdf in this folder
-#usd: kr210.urdf
+# usd: /Isaac/Robots_Multiphysics/Kuka/KR210_L150/kr210_l150.usda   # Isaac asset, local .usd, or robot.urdf in this folder
+usd: kr210.urdf
 urdf:
   fixed_base: true
-tool_link: tool0
-home_deg: [0, -30, 30, 0, 0, 0]
-#home_deg: [0, -60, 60, 0, 90, 0]       # URDF signs: A2 negative = forward, A3 positive = forearm up
+  convex_decomp: false
+tool_link: TA_T
+#         B1, B2, A1, A2, A3, A4
+home_deg: [0, 130, -130, 0, 0, 0]
 
 control:
   kp: 1.0e+7
   kd: 1.0e+6
-  speed_scale: 1.0                     # fraction of the URDF joint speed limits
-  max_joint_vel_deg: [105, 107, 114, 179, 172, 219]   # [deg/s] datasheet, dof order
 task:
   reach: 3.1
   tcp_offset: 0.12

@@ -90,7 +90,8 @@ class MountedCamera:
 # ---------------------------------------------------------------------------- the two cameras we use
 def make_tool_camera(ctx):
     return MountedCamera(ctx.stage,
-                         parent_path=ctx.tool_path,
+                         parent_path=(ctx.tool_path if config.TOOL_CAM_LINK is None
+                                      else f"{ctx.arm_root}/{config.TOOL_CAM_LINK}"),
                          name="ToolCamera",
                          offset=config.TOOL_CAM_OFFSET,
                          rot_xyz_deg=config.TOOL_CAM_ROT,

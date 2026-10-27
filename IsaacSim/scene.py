@@ -105,6 +105,17 @@ def add_lidar(stage):
             UsdPhysics.RigidBodyAPI(prim).GetKinematicEnabledAttr().Set(True)
     return lidar, lidar_prim
 
+def find_link_prim(stage, robot_root_path, link_name):
+    """Path of the prim named `link_name` somewhere under the robot. The URDF importer decides the
+    nesting (here Geometry/Base1/Base2/.../TA_T), so we search instead of assuming a fixed path."""
+    root = stage.GetPrimAtPath(robot_root_path)
+    matches = [prim.GetPath().pathString for prim in Usd.PrimRange(root) if prim.GetName() == link_name]
+    if not matches:
+        raise ValueError(f"link '{link_name}' not found under {robot_root_path}")
+    if len(matches) > 1:
+        print(f"  note: several prims named {link_name}, using {matches[0]}: {matches}")
+    print(f"  tool link: {matches[0]}")
+    return matches[0]
 
 def add_robot(stage, world):
     """The arm from its robot folder (YAML + model), on the arm mount.
@@ -121,7 +132,7 @@ def add_robot(stage, world):
                      "/World/Rig/ArmMount/robot")
 
     articulation_root_path = "/World/Rig/ArmMount/robot" + spec.root_prim
-    tool_link_path = f"{articulation_root_path}/{spec.tool_link}"
+    tool_link_path = find_link_prim(stage, articulation_root_path, spec.tool_link)
 
     # one articulation root and a position drive on every joint, with the gains from the YAML
     prepare_articulation(stage,

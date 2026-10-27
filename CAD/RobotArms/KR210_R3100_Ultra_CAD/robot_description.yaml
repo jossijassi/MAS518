@@ -1,0 +1,32 @@
+api_version: 1.0
+cspace:
+- R_B1B2
+- R_B2A1
+- R_A1A2
+- R_A2A3
+- R_A3A4
+- R_A4TA
+root_link: Base1
+default_q:
+- 0.0
+- -0.5235987755982988
+- 0.5235987755982988
+- 0.0
+- 0.0
+- 0.0
+acceleration_limits:
+- 10.0
+- 10.0
+- 10.0
+- 10.0
+- 10.0
+- 10.0
+jerk_limits:
+- 10000.0
+- 10000.0
+- 10000.0
+- 10000.0
+- 10000.0
+- 10000.0
+cspace_to_urdf_rules: []
+composite_task_spaces: []

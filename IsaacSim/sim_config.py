@@ -18,6 +18,12 @@ WELL_Z0   = 0.0                         # well center STL origin compensation
 ARM_POS   = (0.0, 3.5, 0.25)
 ARM_ROT   = (0, 0, -90)                 # roll, pitch, yaw
 
+# ---------------- arm: where the tooltip should be ----------------
+TOOLTIP_SOURCE = "none"        # "fixed": TOOLTIP_TARGET | "riser": STANDOFF outside the tracked riser | "none": stay home
+TOOLTIP_TARGET = (0.0, 1.5, 1.5)  # [m] world, used when TOOLTIP_SOURCE == "fixed"
+TOOL_Z   = 1.5                  # [m] tooltip height when following the riser
+STANDOFF = 0.5                  # [m] gap between riser surface and tooltip, on the arm's side
+
 LIDAR_POS = (2.15, 2.85, 0.125)
 LIDAR_ROT = (0.0, 0.0, -135.0)          # yaw so the lidar's +x points at the well center
 
@@ -135,6 +141,8 @@ CLAMP_COLOR = (0.45, 0.30, 0.15)        # display color, 0..1 (brown)
 # plots
 PLOTS_ENABLE = True                     # live plot window + CSV log
 PLOTS_CSV    = "/home/pc/MAS518/IsaacSim/logs/run.csv"   # None = no file
+XY_PLOT_ENABLE = True       # top-down x/y plot of the riser position
+XY_PLOT_RANGE  = 2.0        # [m] half-width of the x/y plot view
 
 # lidar beam drawing
 MAX_RANGE = 30.0                        # length of beams that hit nothing [m]
@@ -157,21 +165,22 @@ CAM_FORWARD_IN_CAMERA = (1, 0, 0)       # axis of the camera prim the image look
 CAM_UP_IN_CAMERA      = (0, 1, 0)       # axis that is the top of the image
 
 TOOL_CAM_ENABLE = True                  # on the arm; its view direction defines the arm's tool axis
-TOOL_CAM_OFFSET = (-0.025, 0.0, 0.125)  # housing position in the tool frame [m]
-TOOL_CAM_ROT    = (0.0, 0.0, 90.0)      # housing rotation in the tool frame [deg]
+TOOL_CAM_OFFSET = (0.0, 0.2, 0.0)       # housing position in the tool frame [m]
+TOOL_CAM_ROT    = (-90.0, 0.0, 0.0)     # housing rotation in the tool frame [deg]
 TOOL_CAM_HFOV   = 70.0                  # horizontal field of view [deg]
-TOOL_CAM_WINDOW = True
+TOOL_CAM_WINDOW = TOOL_CAM_ENABLE
+TOOL_CAM_LINK = "Geometry/Base1/Base2/Arm1/Arm2/Arm3/Arm4/ToolArm/TA_T"   # prim path under the robot root; None = the tool link
 
-RIG_CAM_ENABLE  = True                  # fixed on the platform, sees the whole work area
+RIG_CAM_ENABLE  = False                  # fixed on the platform, sees the whole work area
 RIG_CAM_POS     = (4.0, -4.0, 3.0)      # [m] relative to well center
 RIG_CAM_ROT     = (0.0, 25.0, 135.0)    # [deg] roll, pitch (down is positive), yaw toward the well center
 RIG_CAM_HFOV    = 90.0
-RIG_CAM_WINDOW  = True
+RIG_CAM_WINDOW  = RIG_CAM_ENABLE
 
 # what to draw (debug_draw)
 SHOW_BEAMS        = True    # lidar rays
 SHOW_GHOST        = True    # ghost riser when TRANSLUCENT
 SHOW_CLAMP_POINTS = True    # cyan/orange rings at the clamp points
 SHOW_STOP_HEIGHT  = False   # the thin orange line at the stop height
-SHOW_TRACKER      = True    # blue trail, yellow prediction, estimate / truth markers
+SHOW_TRACKER      = False   # blue trail, yellow prediction, estimate / truth markers
 SHOW_TOOL         = True    # green tool trail, orange target and pull line
