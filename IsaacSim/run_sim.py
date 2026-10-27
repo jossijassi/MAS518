@@ -110,10 +110,13 @@ while app.is_running():
 
     # 2. sensors
     scan = lidar.read()
+    
     if scan is None:
         if frame % 60 == 0:
             print("no lidar data yet")
         continue
+    if ros and scan.new:                 # one LaserScan per lidar revolution
+        ros.publish_laser_scan(t, scan)
     tool_image = tool_camera.read() if tool_camera else None     # HxWx3 uint8, None until the first frame
     rig_image = rig_camera.read() if rig_camera else None
 

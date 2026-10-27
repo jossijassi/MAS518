@@ -23,6 +23,11 @@ ARM_SOURCE = "ros"    # "ros": joint angles from ROS 2 | "fixed": TOOLTIP_TARGET
 ROS_ENABLE = True
 ROS_JOINT_COMMAND_TOPIC = "/{robot}/joint_command"  # {robot} = name from the robot YAML
 ROS_JOINT_STATE_TOPIC   = "/{robot}/joint_states"
+ROS_SCAN_TOPIC      = "/scan"           # sensor_msgs/LaserScan, like the real RPLIDAR driver
+ROS_SCAN_RANGE_MIN  = 0.05              # [m] RPLIDAR S2E minimum range
+ROS_RISER_TOPIC     = "/riser/position" # geometry_msgs/PointStamped from the tracker node (world frame)
+ROS_WORLD_FRAME     = "world"
+ROS_LIDAR_FRAME     = "lidar"
 
 # ---------------- arm: where the tooltip should be ----------------
 TOOLTIP_TARGET = (0.0, 1.5, 1.5)  # [m] world, used when TOOLTIP_SOURCE == "fixed"
@@ -183,7 +188,7 @@ RIG_CAM_HFOV    = 90.0
 RIG_CAM_WINDOW  = RIG_CAM_ENABLE
 
 # what to draw (debug_draw)
-SHOW_BEAMS        = True    # lidar rays
+SHOW_BEAMS        = False   # lidar rays
 SHOW_GHOST        = True    # ghost riser when TRANSLUCENT
 SHOW_CLAMP_POINTS = True    # cyan/orange rings at the clamp points
 SHOW_STOP_HEIGHT  = False   # the thin orange line at the stop height
