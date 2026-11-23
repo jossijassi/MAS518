@@ -29,12 +29,13 @@ m_tot = 1145;%kg total mass of robot
 m_rate = 210;%kg rated payload
 g = 9.81;%m/s^2
 
-m_B1B2 = 95;%kg
-m_B2A1 = 95;%kg
-m_A1A2 = 95;%kg
-m_A2A3 = 50;%kg
-m_A3A4 = 50;%kg
-m_A4TP = 10;%kg
+
+m_B2A1 = 100;%kg
+m_B1B2 = m_B2A1;%kg
+m_A1A2 = m_B2A1;%kg
+m_A3A4 = 10;%kg
+m_A2A3 = m_A3A4;%kg
+m_A4TP = 5;%kg
 m_remain = m_tot - m_B1B2 - m_B2A1 - m_A1A2-m_A2A3-m_A3A4-m_A4TP;%kg
 
 B2_m_percent = 40;%
@@ -245,12 +246,16 @@ for k = 1:numel(links)
 end
 clear links k
 
-A4_Effect = Arm4.A4_TA_C(1)*(m_rate+componentMasses(7))*g * R_A3A4.omega_max /1e3;
-A2_Effect = (((Arm2.A2_A3_C(1)+Arm4.A4_TA_C(1))*(m_rate+componentMasses(7)+componentMasses(6))*g)+(Arm2.A2_A3_C(1)/2*componentMasses(4)*g))* R_A1A2.omega_max/1e3;
-A1_Effect = (((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)+Arm4.A4_TA_C(1))*(m_rate+componentMasses(7)+componentMasses(6))*g)+((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)/2)*componentMasses(4)*g)+(Arm1.A1_A2_C(1)/2*componentMasses(3)*g))* R_B2A1.omega_max/1e3;
+A4_Torque = Arm4.A4_TA_C(1)/1e3 *(m_rate+componentMasses(7))*g;%Nm
+A2_Torque = (((Arm2.A2_A3_C(1)+Arm4.A4_TA_C(1))/1e3 *(m_rate+componentMasses(7)+componentMasses(6))*g)+((Arm2.A2_A3_C(1)/2)/1e3 *componentMasses(4)*g));%Nm
+A1_Torque = (((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)+Arm4.A4_TA_C(1))/1e3 *(m_rate+componentMasses(7)+componentMasses(6))*g)+((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)/2)/1e3 *componentMasses(4)*g)+((Arm1.A1_A2_C(1)/2)/1e3 *componentMasses(3)*g));%Nm
+
+A4_Effect = A4_Torque * R_A3A4.omega_max /1e3;%KW 
+A2_Effect = A2_Torque * R_A1A2.omega_max /1e3;%KW
+A1_Effect = A1_Torque * R_B2A1.omega_max /1e3;%KW
 
 jointNames = {'B2A1', 'A1A2', 'A3A4'};
-jointEffects = [A1_Effect, A2_Effect, A4_Effect]/1e3;
-effectTable = table(jointNames', jointEffects', ...
-    'VariableNames', {'Joint','Effect[KW]'});
-disp(effectTable)
+jointTorque = [A1_Torque, A2_Torque, A4_Torque];
+jointEffects = [A1_Effect, A2_Effect, A4_Effect];
+MotorEstimateTable = table(jointNames', jointEffects',jointTorque','VariableNames', {'Joint','Effect[KW]','Torque[Nm]'});
+disp(MotorEstimateTable)
