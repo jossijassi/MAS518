@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="KR210_R3100_Ultra">
+  <link name="Base1">
+    <visual>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.00000000" />
+      <geometry>
+        <mesh filename="3D_visuals/Base1.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Base1_material">
+        <color rgba="0.9412 0.4706 0.1569 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="Base2">
+    <inertial>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00468000  0.02014000  0.26277000" />
+      <mass value="93.11929000" />
+      <inertia ixx="3.33983076" ixy="-0.29325732" ixz="-0.54881131" iyy="6.93327213" iyz="-0.73746483" izz="5.84409612" />
+    </inertial>
+    <visual>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00000000  0.00000000  0.00000000" />
+      <geometry>
+        <mesh filename="3D_visuals/Base2.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Base2_material">
+        <color rgba="0.9412 0.4706 0.1569 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="Arm1">
+    <inertial>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.52527000 -0.00587000  0.25675000" />
+      <mass value="112.51833000" />
+      <inertia ixx="2.05719919" ixy="0.01140248" ixz="-2.24363233" iyy="24.25938159" iyz="0.04523971" izz="24.01212735" />
+    </inertial>
+    <visual>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.00000000" />
+      <geometry>
+        <mesh filename="3D_visuals/Arm1.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Arm1_material">
+        <color rgba="0.9412 0.4706 0.1569 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="Arm2">
+    <inertial>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.23136000 -0.02438000 -0.18124000" />
+      <mass value="78.80084000" />
+      <inertia ixx="1.16352549" ixy="0.00343976" ixz="-0.18821777" iyy="11.22262781" iyz="0.21925820" izz="11.07085973" />
+    </inertial>
+    <visual>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000  0.00000000 -0.00000000" />
+      <geometry>
+        <mesh filename="3D_visuals/Arm2.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Arm2_material">
+        <color rgba="0.9412 0.4706 0.1569 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="Arm3">
+    <inertial>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00040000 -0.00002000  0.15573000" />
+      <mass value="11.84305000" />
+      <inertia ixx="0.21602224" ixy="-0.00001788" ixz="-0.00155428" iyy="0.21551879" iyz="-0.00000011" izz="0.06700435" />
+    </inertial>
+    <visual>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00000000 -0.00000000  0.00000000" />
+      <geometry>
+        <mesh filename="3D_visuals/Arm3.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Arm3_material">
+        <color rgba="0.9412 0.4706 0.1569 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="Arm4">
+    <inertial>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.05431000 -0.00002000  0.00666000" />
+      <mass value="11.49487000" />
+      <inertia ixx="0.11956273" ixy="-0.00001469" ixz="-0.02714762" iyy="0.17595681" iyz="0.00001883" izz="0.11875998" />
+    </inertial>
+    <visual>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 -0.00000000 -0.00000000" />
+      <geometry>
+        <mesh filename="3D_visuals/Arm4.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Arm4_material">
+        <color rgba="0.9412 0.4706 0.1569 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="ToolArm">
+    <inertial>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00003000  0.00004000  0.01243000" />
+      <mass value="0.57765000" />
+      <inertia ixx="0.00184298" ixy="0.00000008" ixz="-0.00000016" iyy="0.00183990" iyz="0.00000003" izz="0.00360127" />
+    </inertial>
+    <visual>
+      <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.00000000" />
+      <geometry>
+        <mesh filename="3D_visuals/ToolArm.STL" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="ToolArm_material">
+        <color rgba="0.3569 0.3569 0.3569 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="R_B1B2" type="revolute">
+    <parent link="Base1" />
+    <child link="Base2" />
+    <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.25560000" />
+    <axis xyz="0.00000000 0.00000000 1.00000000" />
+    <limit effort="10000.0" velocity="1.8326" lower="-3.2289" upper="3.2289" />
+  </joint>
+  <joint name="R_B2A1" type="revolute">
+    <parent link="Base2" />
+    <child link="Arm1" />
+    <origin rpy="1.57079633 0.00000000 0.00000000" xyz="0.35000000 0.01000000 0.44940000" />
+    <axis xyz="0.00000000 0.00000000 1.00000000" />
+    <limit effort="10000.0" velocity="1.8675" lower="-2.4435" upper="2.4435" />
+  </joint>
+  <joint name="R_A1A2" type="revolute">
+    <parent link="Arm1" />
+    <child link="Arm2" />
+    <origin rpy="0.00000000 0.00000000 0.00000000" xyz="1.35000000 0.00000000 0.18800000" />
+    <axis xyz="0.00000000 0.00000000 1.00000000" />
+    <limit effort="10000.0" velocity="1.9897" lower="-2.7053" upper="2.7053" />
+  </joint>
+  <joint name="R_A2A3" type="revolute">
+    <parent link="Arm2" />
+    <child link="Arm3" />
+    <origin rpy="0.00000000 1.57079633 0.00000000" xyz="0.96200000 -0.04100000 -0.17800000" />
+    <axis xyz="0.00000000 0.00000000 1.00000000" />
+    <limit effort="10000.0" velocity="3.1241" lower="-6.1087" upper="6.1087" />
+  </joint>
+  <joint name="R_A3A4" type="revolute">
+    <parent link="Arm3" />
+    <child link="Arm4" />
+    <origin rpy="0.00000000 -1.57079633  0.00000000" xyz="0.04450000 0.00000000 0.43800000" />
+    <axis xyz="0.00000000 0.00000000 1.00000000" />
+    <limit effort="10000.0" velocity="3.0020" lower="-2.1817" upper="2.1817" />
+  </joint>
+  <joint name="R_A4TA" type="revolute">
+    <parent link="Arm4" />
+    <child link="ToolArm" />
+    <origin rpy="0.00000000 1.57079633 0.00000000" xyz="0.21300000 0.00000000 0.04450000" />
+    <axis xyz="0.00000000 0.00000000 1.00000000" />
+    <limit effort="10000.0" velocity="3.8223" lower="-6.1087" upper="6.1087" />
+  </joint>
+  <link name="TA_T" />
+  <joint name="TA_T_joint" type="fixed">
+    <origin rpy="0.00000000 -0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.02700000" />
+    <parent link="ToolArm" />
+    <child link="TA_T" />
+  </joint>
+</robot>

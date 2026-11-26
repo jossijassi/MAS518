@@ -1,0 +1,23 @@
+xbox_teleop:
+  ros__parameters:
+    joint_names: ["R_B1B2", "R_B2A1", "R_A1A2", "R_A2A3", "R_A3A4", "R_A4TA"]
+
+    # Joint limits [rad]. Placeholders: set these to the real limits of the arm in the sim.
+    joint_lower_limits: [-3.14, -3.14, -3.14, -3.14, -3.14, -3.14]
+    joint_upper_limits: [3.14, 3.14, 3.14, 3.14, 3.14, 3.14]
+
+    # Set an entry to -1.0 if that joint moves the opposite way of the stick
+    joint_directions: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+    maximum_joint_speed: 0.3   # [rad/s] at full stick deflection
+    stick_deadzone: 0.15
+    command_rate: 50.0         # [Hz]
+    joy_timeout: 0.5           # [s] stop if no /joy message for this long
+
+    # Xbox layout from the joy package's game_controller_node
+    enable_button: 9           # LB, must be held to move
+    wrist_mode_button: 10      # RB, switches the sticks to joints 4-6
+    left_stick_x_axis: 0
+    left_stick_y_axis: 1
+    right_stick_x_axis: 2
+    right_stick_y_axis: 3

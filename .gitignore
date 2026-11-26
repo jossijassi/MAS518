@@ -24,6 +24,7 @@ _example_output_*/
 **/RobotArms/**/*.usd
 **/RobotArms/**/configuration/
 **/RobotArms/**/meshes/*.usd
+**/RobotArms/**/usd/
 
 # ---------------- logs and data ----------------
 *.log

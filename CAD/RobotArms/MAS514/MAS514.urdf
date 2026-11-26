@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<robot name="my_robot">
+    <link name="base_footprint">
+        <inertial>
+            <mass value="0"/>
+            <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+        </inertial>
+    </link>
+    <link name="base_link">
+        <inertial>
+            <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00261768 -0.00007218  0.06372228"/>
+            <mass value="2.00000000"/>
+            <inertia ixx="0.00917536" ixy="-0.00002550" ixz="0.00030611" iyy="0.00981478" iyz="0.00000281" izz="0.00636044"/>
+        </inertial>
+        <visual>
+            <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.00000000"/>
+            <geometry>
+                <mesh filename="file:///home/pc/MAS518/CAD/RobotArms/MAS514/total_asem.STL" scale="0.00100000 0.00100000 0.00100000"/>
+            </geometry>
+            <material name="material_0">
+                <color rgba="0.5 0.5 0.5 1"/>
+            </material>
+        </visual>
+    </link>
+    <link name="right_wheel_link">
+        <inertial>
+            <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00000027  0.00001446 -0.01820583"/>
+            <mass value="0.01000000"/>
+            <inertia ixx="0.00000438" ixy="-0.00000000" ixz="0.00000000" iyy="0.00000437" iyz="-0.00000000" izz="0.00000733"/>
+        </inertial>
+        <visual>
+            <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00000000  0.00000000  0.00000000"/>
+            <geometry>
+                <mesh filename="file:///home/pc/MAS518/CAD/RobotArms/MAS514/LeftWheel.STL" scale="0.00100000 0.00100000 0.00100000"/>
+            </geometry>
+            <material name="material_1">
+                <color rgba="0.5 0.5 0.5 1"/>
+            </material>
+        </visual>
+    </link>
+    <link name="left_wheel_link">
+        <inertial>
+            <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00000027 -0.00001446  0.01820583"/>
+            <mass value="0.01000000"/>
+            <inertia ixx="0.00000438" ixy="0.00000000" ixz="-0.00000000" iyy="0.00000437" iyz="-0.00000000" izz="0.00000733"/>
+        </inertial>
+        <visual>
+            <origin rpy="0.00000000 0.00000000 0.00000000" xyz="-0.00000000  0.00000000  0.00000000"/>
+            <geometry>
+                <mesh filename="file:///home/pc/MAS518/CAD/RobotArms/MAS514/RightWheel.STL" scale="0.00100000 0.00100000 0.00100000"/>
+            </geometry>
+            <material name="material_2">
+                <color rgba="0.5 0.5 0.5 1"/>
+            </material>
+        </visual>
+    </link>
+    <link name="imu_link">
+        <inertial>
+            <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.00000000"/>
+            <mass value="0.00000000"/>
+            <inertia ixx="0.00000000" ixy="0.00000000" ixz="0.00000000" iyy="0.00000000" iyz="0.00000000" izz="0.00000000"/>
+        </inertial>
+    </link>
+    <link name="lidar_link">
+        <inertial>
+            <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.00000000"/>
+            <mass value="0.00000000"/>
+            <inertia ixx="0.00000000" ixy="0.00000000" ixz="0.00000000" iyy="0.00000000" iyz="0.00000000" izz="0.00000000"/>
+        </inertial>
+    </link>
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.05221000"/>
+        <axis xyz="1 0 0"/>
+    </joint>
+    <joint name="right_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="right_wheel_link"/>
+        <origin rpy="1.57079633 0.00000000 0.00000000" xyz="0.03728000  0.08184000 -0.01830000"/>
+        <axis xyz="0.00000000 0.00000000 1.00000000"/>
+        <limit effort="0" velocity="0"/>
+    </joint>
+    <joint name="left_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="left_wheel_link"/>
+        <origin rpy="1.57079633 0.00000000 0.00000000" xyz="0.03728000 -0.08184000 -0.01830000"/>
+        <axis xyz="0.00000000 0.00000000 1.00000000"/>
+        <limit effort="0" velocity="0"/>
+    </joint>
+    <joint name="imu_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="imu_link"/>
+        <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.00000000"/>
+        <axis xyz="1 0 0"/>
+    </joint>
+    <joint name="lidar_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="lidar_link"/>
+        <origin rpy="0.00000000 0.00000000 0.00000000" xyz="0.00000000 0.00000000 0.16191000"/>
+        <axis xyz="1 0 0"/>
+    </joint>
+</robot>
