@@ -1,0 +1,2 @@
+/usr/bin/ar qc libriser_detector.a CMakeFiles/riser_detector.dir/src/riser_detector.cpp.o
+/usr/bin/ranlib libriser_detector.a
