@@ -19,6 +19,7 @@ from pxr import UsdGeom, Usd, Gf, UsdPhysics
 from isaacsim.core.api import World
 from isaacsim.core.api.robots import Robot
 from isaacsim.sensors.experimental.rtx import Lidar, SUPPORTED_LIDAR_CONFIGS
+from cables import add_cables
 
 import sim_config as config
 import assets
@@ -223,11 +224,13 @@ def build():
     assets.print_bbox(stage, "/World/Rig/Shelf/clamp_0")
     assets.print_bbox(stage, "/World/Riser")
 
+    cables = add_cables(stage) if config.CABLE_ENABLE else []
     ctx = SimpleNamespace(stage=stage,
                           lidar=lidar,
                           lidar_prim=lidar_prim,
                           arm=robot,
                           spec=spec,
+                          cables = cables,
                           arm_root=articulation_root_path,
                           tool_path=tool_link_path,
                           riser_radius=riser_radius,

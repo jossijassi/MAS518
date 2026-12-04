@@ -2,7 +2,7 @@
 what comes back on the state topic. Runs on any machine with ROS 2 and the same ROS_DOMAIN_ID.
 
     source /opt/ros/jazzy/setup.bash
-    export ROS_DOMAIN_ID=518            # same as the Isaac Sim machine
+    export ROS_DOMAIN_ID=18            # same as the Isaac Sim machine
     python3 test_joint_command.py
 
 MODE selects what is sent:

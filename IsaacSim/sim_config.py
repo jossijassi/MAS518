@@ -19,7 +19,7 @@ ARM_POS   = (0.0, 3.5, 0.25)
 ARM_ROT   = (0, 0, -90)                 # roll, pitch, yaw
 
 # ---------------- ROS 2 ----------------
-ARM_SOURCE = "ros"    # "ros": joint angles from ROS 2 | "fixed": TOOLTIP_TARGET via IK | "riser": follow the riser via IK | "none": stay home
+ARM_SOURCE = "none"    # "ros": joint angles from ROS 2 | "fixed": TOOLTIP_TARGET via IK | "riser": follow the riser via IK | "none": stay home
 ROS_ENABLE = True
 ROS_JOINT_COMMAND_TOPIC = "/{robot}/joint_command"  # {robot} = name from the robot YAML
 ROS_JOINT_STATE_TOPIC   = "/{robot}/joint_states"
@@ -64,11 +64,11 @@ BAND_HEIGHT = 0.1                       # [m]
 BAND_WALL   = 0.02                      # [m]
 
 # motion ("nature"): xy drift = sum of sinusoids, heave = sum of sinusoids in z
-R_MAX  = 1.0                            # max radial offset from well center [m]
+R_MAX  = 0.0                            # max radial offset from well center [m]
 N_COMP = 3                              # sinusoids per axis
 T_MIN, T_MAX = 6.0, 15.0                # periods [s]
 SEED   = 42
-HEAVE_AMP = 0.3                         # max vertical offset [m], always on - also while clamping
+HEAVE_AMP = 0.0                         # max vertical offset [m], always on - also while clamping
 HEAVE_T_MIN, HEAVE_T_MAX = 8.0, 14.0    # periods [s]
 
 # lowering sequence: go to a clamp point -> wait for the clamp -> next point ...
@@ -194,3 +194,22 @@ SHOW_CLAMP_POINTS = True    # cyan/orange rings at the clamp points
 SHOW_STOP_HEIGHT  = False   # the thin orange line at the stop height
 SHOW_TRACKER      = False   # blue trail, yellow prediction, estimate / truth markers
 SHOW_TOOL         = True    # green tool trail, orange target and pull line
+
+
+# ---------------- cables ----------------
+CABLE_ENABLE           = True
+CABLE_DIAMETER         = 0.045            # [m]
+CABLE_SPACING          = 0.0625           # [m] center to center between the two cables
+CABLE_LENGTH           = 1.5              # [m]
+CABLE_SEGMENT_LENGTH   = 0.10             # [m] shorter = smoother but heavier to simulate
+CABLE_ANCHOR_POS       = (-1.5, 2.5, 2.0) # [m] world position of the top of the cable pair
+CABLE_DIRECTION        = (0.0, 0.0, -1.0) # initial layout from the anchor (straight down)
+CABLE_SPACING_AXIS     = (1.0, 0.0, 0.0)  # the cables lie side by side along this axis
+CABLE_FIXED_TOP        = True             # top fixed in the world (reel / hang-off); False = free cable
+CABLE_MASS_PER_METER   = 3.5              # [kg/m]
+CABLE_BENDING_STIFFNESS = 200.0           # EI [N m^2]
+CABLE_TORSION_STIFFNESS = 150.0           # GJ [N m^2]
+CABLE_BENDING_DAMPING  = 10.0             # [N m s/rad] per joint
+CABLE_MIN_BEND_RADIUS  = 0.5              # [m] limits how far each joint can bend
+CABLE_SOLVER_ITERATIONS = 32
+CABLE_COLORS           = [(0.95, 0.75, 0.10), (0.95, 0.45, 0.10)]   # yellow and orange, easy for the camera
