@@ -25,21 +25,22 @@ vis = fullfile(fileparts(mfilename('fullpath')), '..', '..', 'CAD', 'RobotArms',
 %% ------------------------------------------------------------------------
 %  Mass property estimation
 %  ------------------------------------------------------------------------
-m_tot = 1145;%kg total mass of robot
+m_tot = 1154;%kg total mass of robot
 m_rate = 210;%kg rated payload
+m_max = 260;%kg maximum payload
 g = 9.81;%m/s^2
 
 
-m_B2A1 = 100;%kg
+m_B2A1 = 72.9;%kg
 m_B1B2 = m_B2A1;%kg
 m_A1A2 = m_B2A1;%kg
-m_A3A4 = 10;%kg
+m_A3A4 = 8.8;%kg
 m_A2A3 = m_A3A4;%kg
-m_A4TP = 5;%kg
+m_A4TP = m_A3A4/2;%kg
 m_remain = m_tot - m_B1B2 - m_B2A1 - m_A1A2-m_A2A3-m_A3A4-m_A4TP;%kg
 
 B2_m_percent = 40;%
-A1_m_percent = 25;%
+A1_m_percent = 20;%
 A2_m_percent = A1_m_percent/2;
 A3_m_percent = 5;%
 A4_m_percent = A3_m_percent/2;
@@ -83,6 +84,9 @@ Base2.Mass_center       = [-4.68, 20.14, 262.77];                           % [m
 Base2.Primary_inertia   = [3339830756.77, 6933272125.92, 5844096120.01];    % [g*mm^2]
 Base2.Secondary_inertia = [-737464825.54, -548811313.48, -293257320.78];    % [g*mm^2]
 
+Base2.MCMB1B2            = [-175.000, 0, 376.250];                        % [mm]
+Base2.MCMB2A1            = [350.000, 127.750, 449.400];                        % [mm]
+
 
 %% ------------------------------------------------------------------------
 %  Arm1
@@ -118,6 +122,10 @@ Arm2.Mass_center        = [231.36, -24.38, -181.24];                        % [m
 Arm2.Primary_inertia    = [1163525493.35, 11222627805.56, 11070859731.05];  % [g*mm^2]
 Arm2.Secondary_inertia  = [219258203.45, -188217770.39, 3439758.85];        % [g*mm^2]
 
+Arm2.MCMA3A4            = [-318.75, 44, -178];                        % [mm]
+Arm2.MCMA2A3            = [-318.75, -123.5, -178];                        % [mm]
+Arm2.MCMA1A2            = [0, 0, -353.750];                        % [mm]
+
 
 %% ------------------------------------------------------------------------
 %  Arm3
@@ -150,6 +158,9 @@ Arm4.Mass_center        = [54.31, -0.02, 6.66];                             % [m
 Arm4.Primary_inertia    = [119562728.24, 175956808.52, 118759976.55];       % [g*mm^2]
 Arm4.Secondary_inertia  = [18828.03, -27147617.91, -14688.22];              % [g*mm^2]
 
+Arm4.MCMA4TA            = [0, 0, -67.500];                        % [mm]
+
+
 
 %% ------------------------------------------------------------------------
 %  ToolArm
@@ -170,19 +181,18 @@ ToolArm.Secondary_inertia = [32.25, -163.28, 79.70];                        % [g
 %  Revolute Joint Base1-Base2
 %  ------------------------------------------------------------------------
 R_B1B2.tau_c              = 1; %[s]
-R_B1B2.tau_max            = 1; %[N*m]
-R_B1B2.theta_Kp           = 1; %[1/s]
-R_B1B2.theta_Ki           = 1; %[1/s]
-R_B1B2.theta_Kd           = 1; %[1/s]
-R_B1B2.omega_Kp           = 1; %[N*m*s/rad]
-R_B1B2.omega_Ki           = 1; %[N*m*s/rad]
-R_B1B2.omega_Kd           = 1; %[N*m*s/rad]
+R_B1B2.theta_Kp           = 1e4; %[1/s]
+R_B1B2.theta_Ki           = 0; %[1/s]
+R_B1B2.theta_Kd           = 0; %[1/s]
+R_B1B2.omega_Kp           = 1e3; %[N*m*s/rad]
+R_B1B2.omega_Ki           = 1e3; %[N*m*s/rad]
+R_B1B2.omega_Kd           = 0; %[N*m*s/rad]
 R_B1B2.omega_max          = deg2rad(105); %[rad/s]
 %% ------------------------------------------------------------------------
 %  Revolute Joint Base2-Arm1
 %  ------------------------------------------------------------------------
 R_B2A1.tau_c              = 1; %[s]
-R_B2A1.tau_max            = 1; %[N*m]
+R_B2A1.E_max              = 1; %[N*m]
 R_B2A1.theta_Kp           = 1; %[1/s]
 R_B2A1.theta_Ki           = 1; %[1/s]
 R_B2A1.theta_Kd           = 1; %[1/s]
@@ -194,7 +204,7 @@ R_B2A1.omega_max          = deg2rad(101); %[rad/s]
 %  Revolute Joint Arm1-Arm2
 %  ------------------------------------------------------------------------
 R_A1A2.tau_c              = 1; %[s]
-R_A1A2.tau_max            = 1; %[N*m]
+R_A1A2.E_max            = 1; %[N*m]
 R_A1A2.theta_Kp           = 1; %[1/s]
 R_A1A2.theta_Ki           = 1; %[1/s]
 R_A1A2.theta_Kd           = 1; %[1/s]
@@ -206,7 +216,7 @@ R_A1A2.omega_max          = deg2rad(107); %[rad/s]
 %  Revolute Joint Arm2-Arm3
 %  ------------------------------------------------------------------------
 R_A2A3.tau_c              = 1; %[s]
-R_A2A3.tau_max            = 1; %[N*m]
+R_A2A3.E_max            = 1; %[N*m]
 R_A2A3.theta_Kp           = 1; %[1/s]
 R_A2A3.theta_Ki           = 1; %[1/s]
 R_A2A3.theta_Kd           = 1; %[1/s]
@@ -246,9 +256,34 @@ for k = 1:numel(links)
 end
 clear links k
 
-A4_Torque = Arm4.A4_TA_C(1)/1e3 *(m_rate+componentMasses(7))*g;%Nm
-A2_Torque = (((Arm2.A2_A3_C(1)+Arm4.A4_TA_C(1))/1e3 *(m_rate+componentMasses(7)+componentMasses(6))*g)+((Arm2.A2_A3_C(1)/2)/1e3 *componentMasses(4)*g));%Nm
-A1_Torque = (((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)+Arm4.A4_TA_C(1))/1e3 *(m_rate+componentMasses(7)+componentMasses(6))*g)+((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)/2)/1e3 *componentMasses(4)*g)+((Arm1.A1_A2_C(1)/2)/1e3 *componentMasses(3)*g));%Nm
+% A4_Torque = Arm4.A4_TA_C(1)/1e3 *(m_rate+componentMasses(7))*g;%Nm
+% A2_Torque = (((Arm2.A2_A3_C(1)+Arm3.A3_A4_C(3)+Arm4.A4_TA_C(1))/1e3 *(m_rate+componentMasses(7)+componentMasses(6))*g)+((Arm2.A2_A3_C(1)+Arm3.A3_A4_C(3)/2)/1e3 *componentMasses(5)*g) +((Arm2.A2_A3_C(1)/2)/1e3 *componentMasses(4)*g));%Nm
+% A1_Torque = (((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)+Arm3.A3_A4_C(3)+Arm4.A4_TA_C(1))/1e3 *(m_rate+componentMasses(7)+componentMasses(6))*g)+ ((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)+Arm3.A3_A4_C(3)/2)/1e3 *componentMasses(5)*g)+((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)/2)/1e3 *componentMasses(4)*g)+((Arm1.A1_A2_C(1)/2)/1e3 *componentMasses(3)*g))+((Arm1.A1_A2_C(1)+Arm2.A2_A3_C(1)+Arm3.A3_A4_C(3))/1e3*m)                                  ;%Nm
+l1 = Arm4.A4_TA_C(1)/1e3;
+l2 = Arm3.A3_A4_C(3)/1e3;
+l3 = Arm2.A2_A3_C(1)/1e3;
+l4 = Arm1.A1_A2_C(1)/1e3;
+l5 = l1+l2+l3;
+l6 = l1/2+l2+l3;
+l7 = l2/2+l3;
+Fl = m_rate*g;
+G_A5 = componentMasses(7)*g;
+G_A4 = componentMasses(6)*g;
+G_A3 = componentMasses(5)*g;
+G_A2 = componentMasses(4)*g;
+G_A1 = componentMasses(3)*g;
+G_A4TA = m_A4TP*g;
+G_A3A4 = m_A3A4*g;
+G_A2A3 = m_A2A3*g;
+G_A1A2 = m_A1A2*g;
+FE = Fl+G_A5+G_A4TA;
+G_A2Motor = G_A3A4+G_A2A3+G_A1A2;
+
+A4_Torque = FE*l1+G_A4*l1/2;
+A2_Torque = FE*l5+G_A4*l6+G_A3*l7+G_A2*l3/2;
+A1_Torque = FE*(l5+l4)+G_A4*(l6+l4)+G_A3*(l7+l4)+G_A2*(l3/2+l4)+G_A1*l4/2+G_A2Motor*l4;
+
+
 
 A4_Effect = A4_Torque * R_A3A4.omega_max /1e3;%KW 
 A2_Effect = A2_Torque * R_A1A2.omega_max /1e3;%KW
@@ -259,3 +294,23 @@ jointTorque = [A1_Torque, A2_Torque, A4_Torque];
 jointEffects = [A1_Effect, A2_Effect, A4_Effect];
 MotorEstimateTable = table(jointNames', jointEffects',jointTorque','VariableNames', {'Joint','Effect[KW]','Torque[Nm]'});
 disp(MotorEstimateTable)
+
+Fl_max = m_max*g;
+FE_max = Fl_max+G_A5+G_A4TA;
+A4_max_Torque = FE_max*l1+G_A4*l1/2;
+A2_max_Torque = FE_max*l5+G_A4*l6+G_A3*l7+G_A2*l3/2;
+A1_max_Torque = FE_max*(l5+l4)+G_A4*(l6+l4)+G_A3*(l7+l4)+G_A2*(l3/2+l4)+G_A1*l4/2+G_A2Motor*l4;
+jointMaxTorque = [A1_max_Torque, A2_max_Torque, A4_max_Torque];
+R_B2A1.T_max            = A1_max_Torque; %[Nm]
+R_A1A2.T_max            = A1_max_Torque; %[Nm]
+R_B1B2.T_max            = A1_max_Torque; %[Nm]
+R_A2A3.T_max            = A4_max_Torque; %[Nm]
+R_A3A4.T_max            = A4_max_Torque; %[Nm]
+R_A4TA.T_max            = A4_max_Torque/2; %[Nm]
+
+R_B1B2.E_max              = A1_Torque*R_B1B2.omega_max; %[w]
+R_B2A1.E_max              = A1_Torque*R_B2A1.omega_max; %[w]
+R_A1A2.E_max              = A1_Torque*R_A1A2.omega_max; %[w]
+R_A2A3.E_max              = A4_Torque*R_A2A3.omega_max; %[w]
+R_A3A4.E_max              = A4_Torque*R_A3A4.omega_max; %[w]
+R_A4TA.E_max              = A4_Torque*R_A4TA.omega_max/2; %[w]
