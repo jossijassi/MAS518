@@ -68,11 +68,12 @@ def add_shelf_with_clamps(stage):
         assets.make_frame(stage,
                           clamp_frame,
                           translate=slot_offset,                  # relative to the shelf frame
-                          rot_xyz_deg=config.CLAMP_ROT)
+                          rot_xyz_deg=config.CLAMP_ROT,
+                          scale=config.CLAMP_SCALE)
         assets.place_usd(stage,
                          clamp_usd,
                          f"{clamp_frame}/geom",
-                         scale=config.STL_SCALE)
+                         scale=config.CLAMP_SCALE)
         assets.make_double_sided(stage, clamp_frame)
         assets.set_color(stage, clamp_frame, config.CLAMP_COLOR)
         assets.add_collision(stage, clamp_frame, approximation="convexDecomposition")   # keeps the jaw gap open

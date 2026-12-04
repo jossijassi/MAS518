@@ -9,8 +9,9 @@ MODEL_DIR = "/home/pc/MAS518/CAD"
 RISER_STL = f"{MODEL_DIR}/Riser/Riser.stl"
 WELL_STL  = f"{MODEL_DIR}/WellCenter/WellCenter.stl"
 SHELF_STL = f"{MODEL_DIR}/Shelf/Shelf.stl"
-CLAMP_STL = f"{MODEL_DIR}/Clamp/ClampTemp.stl"
+CLAMP_STL = f"{MODEL_DIR}/Clamp/Clamp_assembly_are.STL"
 STL_SCALE = 1.0                         # 1.0 if the STL files are in meters
+CLAMP_SCALE = 0.001
 
 # ============================================================================ platform layout
 WELL_Z0   = 0.0                         # well center STL origin compensation
@@ -64,11 +65,11 @@ BAND_HEIGHT = 0.1                       # [m]
 BAND_WALL   = 0.02                      # [m]
 
 # motion ("nature"): xy drift = sum of sinusoids, heave = sum of sinusoids in z
-R_MAX  = 0.0                            # max radial offset from well center [m]
+R_MAX  = 1.0                            # max radial offset from well center [m]
 N_COMP = 3                              # sinusoids per axis
 T_MIN, T_MAX = 6.0, 15.0                # periods [s]
 SEED   = 42
-HEAVE_AMP = 0.0                         # max vertical offset [m], always on - also while clamping
+HEAVE_AMP = 0.3                         # max vertical offset [m], always on - also while clamping
 HEAVE_T_MIN, HEAVE_T_MAX = 8.0, 14.0    # periods [s]
 
 # lowering sequence: go to a clamp point -> wait for the clamp -> next point ...
@@ -80,8 +81,8 @@ WAIT_FOR_ARM   = True                   # True: stay until the arm reports the c
 CLAMP_WAIT_SEC = 8.0                    # dwell at each point when WAIT_FOR_ARM is False [s]
 
 # ============================================================================ clamps on the shelf
-CLAMP_MASS  = 15.0                      # [kg]
-CLAMP_ROT   = (0, 0, 0)                 # how a clamp lies in its slot
+CLAMP_MASS  = 5.0                      # [kg]
+CLAMP_ROT   = (-90, 0, 180)                 # how a clamp lies in its slot
 
 
 # ============================================================================ sensors
@@ -190,14 +191,14 @@ RIG_CAM_WINDOW  = RIG_CAM_ENABLE
 # what to draw (debug_draw)
 SHOW_BEAMS        = False   # lidar rays
 SHOW_GHOST        = True    # ghost riser when TRANSLUCENT
-SHOW_CLAMP_POINTS = True    # cyan/orange rings at the clamp points
+SHOW_CLAMP_POINTS = False    # cyan/orange rings at the clamp points
 SHOW_STOP_HEIGHT  = False   # the thin orange line at the stop height
 SHOW_TRACKER      = False   # blue trail, yellow prediction, estimate / truth markers
 SHOW_TOOL         = True    # green tool trail, orange target and pull line
 
 
 # ---------------- cables ----------------
-CABLE_ENABLE           = True
+CABLE_ENABLE           = False
 CABLE_DIAMETER         = 0.045            # [m]
 CABLE_SPACING          = 0.0625           # [m] center to center between the two cables
 CABLE_LENGTH           = 1.5              # [m]
