@@ -18,16 +18,17 @@ FIGURE_SIZE_INCHES = (6.5, 4.5) # fits the text width of an A4 report
 
 
 def load_log(csv_path):
-    """Returns (number of scans published, dict of numpy arrays with one entry per estimate)."""
+    """Returns (number of scans published, dict of numpy arrays with one entry per estimate).
+    The column scans_published counts the scans published so far, so its last value is the total."""
     with open(csv_path, newline="") as csv_file:
         rows = list(csv.reader(csv_file))
-    scans_published = int(rows[0][1])
-    column_names = rows[1]
-    data_rows = rows[2:]
+    column_names = rows[0]
+    data_rows = [row for row in rows[1:] if len(row) == len(column_names)]   # skips a half-written last row
     columns = {}
     for column_index, name in enumerate(column_names):
         values = [row[column_index] for row in data_rows]
         columns[name] = np.array(values) if name == "frame_id" else np.array(values, dtype=float)
+    scans_published = int(columns["scans_published"][-1]) if len(data_rows) else 0
     return scans_published, columns
 
 
