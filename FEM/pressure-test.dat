@@ -1,0 +1,674 @@
+1
+
+   Abaqus 2025                                  Date 03-Dec-2026   Time 08:43:39
+   For use by UNIVERSITETET I AGDER under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes Americas Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine MININT-H3ESSJ0 
+                          you are authorized to run
+                          Abaqus/Standard until 31-Jan-2027
+
+                          Your site id is: 200000000064861 
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                       Abaqus 2025                       * 
+                *                                                         * 
+                *       BUILD ID: 2024_09_20-15.00.46 RELr427 198590      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2025 manuals                            * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *   This program may not be used for commercial purposes  * 
+                *           without payment of a commercial fee.          * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *Element, type=C3D10
+  *Elset, elset=ASSEMBLY_INNER-CLAMP-1__PICKEDSET2
+  *Element, type=C3D10
+  *Elset, elset=ASSEMBLY_LEFT-ARM-1__PICKEDSET2
+  *Element, type=C3D10
+  *Elset, elset=ASSEMBLY_RIGHT-ARM-1__PICKEDSET2
+  *Element, type=CONN3D2
+  *Elset, elset=ASSEMBLY_SET-18
+  *Elset, elset=ASSEMBLY_SET-19
+  *Elset, elset=ASSEMBLY_SET-20
+  *Elset, elset=ASSEMBLY_SET-27
+  *Elset, elset=ASSEMBLY_SET-28
+  *Elset, elset=ASSEMBLY_SET-29
+  *Elset, elset=ASSEMBLY_SET-30
+  *Elset, elset=ASSEMBLY_SET-31
+  *Elset, elset=ASSEMBLY_SET-42
+  *Elset, elset=ASSEMBLY_SET-43
+  *Elset, elset=ASSEMBLY_SET-44
+  *Elset, elset=ASSEMBLY_S_SET-1
+  *Elset, elset=ASSEMBLY_S_SET-11
+  *Elset, elset=ASSEMBLY_S_SET-21
+  *Elset, elset=ASSEMBLY_S_SET-23
+  *Elset, elset=ASSEMBLY_S_SET-3
+  *Elset, elset=ASSEMBLY_S_SET-5
+  *Elset, elset=ASSEMBLY_S_SET-7
+  *Elset, elset=ASSEMBLY_S_SET-9
+  *Elset, elset=ASSEMBLY_WIRE-1-SET-2
+  *Elset, elset=ASSEMBLY_WIRE-2-SET-1
+  *Elset, elset=ASSEMBLY_WIRE-3-SET-1
+  *Elset, elset=ASSEMBLY_WIRE-4-SET-1
+  *Elset, elset=ASSEMBLY_WIRE-5-SET-1
+  *Elset, elset=ASSEMBLY_WIRE-6-SET-2
+  *Elset, elset=ASSEMBLY_WIRE-7-SET-1
+  *Elset, elset=ASSEMBLY__SURF-1_S1
+  *Elset, elset=ASSEMBLY__SURF-1_S2
+  *Elset, elset=ASSEMBLY__SURF-1_S3
+  *Elset, elset=ASSEMBLY__SURF-1_S4
+  *Elset, elset=ASSEMBLY__SURF-2_S1
+  *Elset, elset=ASSEMBLY__SURF-2_S2
+  *Elset, elset=ASSEMBLY__SURF-2_S3
+  *Elset, elset=ASSEMBLY__SURF-2_S4
+  *Elset, elset=ASSEMBLY__SURF-3_S1
+  *Elset, elset=ASSEMBLY__SURF-3_S2
+  *Elset, elset=ASSEMBLY__SURF-3_S3
+  *Elset, elset=ASSEMBLY__SURF-3_S4
+  *Elset, elset=ASSEMBLY__S_SURF-4_S1
+  *Elset, elset=ASSEMBLY__S_SURF-4_S2
+  *Elset, elset=ASSEMBLY__S_SURF-4_S3
+  *Elset, elset=ASSEMBLY__S_SURF-4_S4
+  *Elset, elset=ASSEMBLY__S_SURF-5_S3
+  *Elset, elset=ASSEMBLY__S_SURF-6_S1
+  *Elset, elset=ASSEMBLY__S_SURF-6_S2
+  *Elset, elset=ASSEMBLY__S_SURF-6_S3
+  *Elset, elset=ASSEMBLY__S_SURF-6_S4
+  *Elset, elset=ASSEMBLY__S_SURF-7_S3
+  *Elset, elset=ASSEMBLY__S_SURF-8_S1
+  *Elset, elset=ASSEMBLY__S_SURF-8_S2
+  *Elset, elset=ASSEMBLY__S_SURF-8_S3
+  *Elset, elset=ASSEMBLY__S_SURF-8_S4
+  *Elset, elset=ASSEMBLY__S_SURF-9_S1
+  *Elset, elset=ASSEMBLY__S_SURF-9_S2
+  *Elset, elset=ASSEMBLY__S_SURF-9_S3
+  *Elset, elset=ASSEMBLY__S_SURF-9_S4
+  *heading
+
+ ***WARNING: 3 elements are connector elements that are connected to ground. 
+             The elements are identified in element set WarnConToGround.
+  *material, name=MATERIAL-1
+  *density
+  *elastic
+  *connectorsection, elset=ASSEMBLY_WIRE-2-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-1-SET-2
+  *connectorsection, elset=ASSEMBLY_WIRE-3-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-4-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-5-SET-1, behavior=VEGG
+  *connectorsection, elset=ASSEMBLY_WIRE-6-SET-2, behavior=VEGG-VENSTRE
+  *connectorsection, elset=ASSEMBLY_WIRE-7-SET-1, behavior=VEGG-H YRE
+  *connectorbehavior, name=VEGG
+  *connectorstop, component=2
+  *connectorbehavior, name=VEGG-VENSTRE
+  *connectorstop, component=1
+  *connectorbehavior, name=VEGG-H YRE
+  *connectorstop, component=1
+  *orientation, name="ASSEMBLY_Datum csys-5"
+  *orientation, name="ASSEMBLY_Datum csys-4"
+  *orientation, name="ASSEMBLY_Datum csys-2"
+  *orientation, name="ASSEMBLY_Datum csys-3"
+  *solidsection, elset=ASSEMBLY_INNER-CLAMP-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_LEFT-ARM-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_RIGHT-ARM-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_INNER-CLAMP-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_LEFT-ARM-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_RIGHT-ARM-1__PICKEDSET2, material=MATERIAL-1
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-1
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-2
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-3
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-4
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-5
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-6
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-7
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-8
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-9
+  *surface, type=NODE, name=ASSEMBLY_S_SET-1_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-3_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-5_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-7_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-9_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-11_CNS_
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-1
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-2
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-3
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-4
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-5
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-6
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-7
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-8
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-9
+  *surface, type=NODE, name=ASSEMBLY_S_SET-1_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-3_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-5_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-7_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-9_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-11_CNS_
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-9, refnode=ASSEMBLY_M_SET-32, surface=ASSEMBLY_S_SURF-4
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-10, refnode=ASSEMBLY_M_SET-40, surface=ASSEMBLY_S_SURF-8
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-11, refnode=ASSEMBLY_M_SET-36, surface=ASSEMBLY_S_SURF-6
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-13, refnode=ASSEMBLY_M_SET-41, surface=ASSEMBLY_S_SURF-9
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-9, refnode=ASSEMBLY_M_SET-32, surface=ASSEMBLY_S_SURF-4
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-10, refnode=ASSEMBLY_M_SET-40, surface=ASSEMBLY_S_SURF-8
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-11, refnode=ASSEMBLY_M_SET-36, surface=ASSEMBLY_S_SURF-6
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-13, refnode=ASSEMBLY_M_SET-41, surface=ASSEMBLY_S_SURF-9
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-9, refnode=ASSEMBLY_M_SET-32, surface=ASSEMBLY_S_SURF-4
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-10, refnode=ASSEMBLY_M_SET-40, surface=ASSEMBLY_S_SURF-8
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-11, refnode=ASSEMBLY_M_SET-36, surface=ASSEMBLY_S_SURF-6
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-13, refnode=ASSEMBLY_M_SET-41, surface=ASSEMBLY_S_SURF-9
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-9, refnode=ASSEMBLY_M_SET-32, surface=ASSEMBLY_S_SURF-4
+  *distributing, weightingmethod=UNIFORM, rotationalcoupling=CONTINUUM
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-10, refnode=ASSEMBLY_M_SET-40, surface=ASSEMBLY_S_SURF-8
+  *distributing, weightingmethod=UNIFORM, rotationalcoupling=CONTINUUM
+
+ ***NOTE: 25 NODES WERE REMOVED FROM A DISTRIBUTING COUPLING 
+          ASSEMBLY_CONSTRAINT-10 BECAUSE OF SMALL WEIGHTS AT THESE NODES.
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-11, refnode=ASSEMBLY_M_SET-36, surface=ASSEMBLY_S_SURF-6
+  *distributing, weightingmethod=UNIFORM, rotationalcoupling=CONTINUUM
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-13, refnode=ASSEMBLY_M_SET-41, surface=ASSEMBLY_S_SURF-9
+  *distributing, weightingmethod=UNIFORM, rotationalcoupling=CONTINUUM
+
+ ***NOTE: 5 NODES WERE REMOVED FROM A DISTRIBUTING COUPLING 
+          ASSEMBLY_CONSTRAINT-13 BECAUSE OF SMALL WEIGHTS AT THESE NODES.
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-9, refnode=ASSEMBLY_M_SET-32, surface=ASSEMBLY_S_SURF-4
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-10, refnode=ASSEMBLY_M_SET-40, surface=ASSEMBLY_S_SURF-8
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-11, refnode=ASSEMBLY_M_SET-36, surface=ASSEMBLY_S_SURF-6
+  *coupling, constraintname=ASSEMBLY_CONSTRAINT-13, refnode=ASSEMBLY_M_SET-41, surface=ASSEMBLY_S_SURF-9
+  *connectorsection, elset=ASSEMBLY_WIRE-2-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-1-SET-2
+  *connectorsection, elset=ASSEMBLY_WIRE-3-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-4-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-5-SET-1, behavior=VEGG
+  *connectorsection, elset=ASSEMBLY_WIRE-6-SET-2, behavior=VEGG-VENSTRE
+  *connectorsection, elset=ASSEMBLY_WIRE-7-SET-1, behavior=VEGG-H YRE
+  *boundary
+  *boundary
+  *boundary
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary
+  *boundary
+  *boundary
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *mpc
+  *mpc
+  *mpc
+  *mpc
+  *mpc
+  *mpc
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-1
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-2
+  *surface, type=ELEMENT, name=ASSEMBLY_SURF-3
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-4
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-5
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-6
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-7
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-8
+  *surface, type=ELEMENT, name=ASSEMBLY_S_SURF-9
+  *surface, type=NODE, name=ASSEMBLY_S_SET-1_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-3_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-5_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-7_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-9_CNS_
+  *surface, type=NODE, name=ASSEMBLY_S_SET-11_CNS_
+  *connectorsection, elset=ASSEMBLY_WIRE-2-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-1-SET-2
+  *connectorsection, elset=ASSEMBLY_WIRE-3-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-4-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-5-SET-1, behavior=VEGG
+  *connectorsection, elset=ASSEMBLY_WIRE-6-SET-2, behavior=VEGG-VENSTRE
+  *connectorsection, elset=ASSEMBLY_WIRE-7-SET-1, behavior=VEGG-H YRE
+  *output, field
+  *output, history
+  *output, history, variable=PRESELECT
+  *elementoutput, directions=YES
+  *elementoutput, elset=ASSEMBLY_WIRE-1-SET-2
+  *elementoutput, elset=ASSEMBLY_WIRE-2-SET-1
+  *elementoutput, elset=ASSEMBLY_WIRE-3-SET-1
+  *elementoutput, elset=ASSEMBLY_WIRE-4-SET-1
+  *output, field
+  *output, history
+  *output, history, variable=PRESELECT
+  *elementoutput, directions=YES
+  *elementoutput, elset=ASSEMBLY_WIRE-1-SET-2
+  *elementoutput, elset=ASSEMBLY_WIRE-2-SET-1
+  *elementoutput, elset=ASSEMBLY_WIRE-3-SET-1
+  *elementoutput, elset=ASSEMBLY_WIRE-4-SET-1
+  *output, field
+  *output, history
+  *output, history, variable=PRESELECT
+  *elementoutput, directions=YES
+  *elementoutput, elset=ASSEMBLY_WIRE-1-SET-2
+  *elementoutput, elset=ASSEMBLY_WIRE-2-SET-1
+  *elementoutput, elset=ASSEMBLY_WIRE-3-SET-1
+  *elementoutput, elset=ASSEMBLY_WIRE-4-SET-1
+
+ ***NOTE: MPCS (EXTERNAL or INTERNAL, including those generated from rigid body 
+          definitions), KINEMATIC COUPLINGS, AND/OR EQUATIONS WILL ACTIVATE 
+          ADDITIONAL DEGREES OF FREEDOM
+  
+                               E L E M E N T   Q U A L I T Y  C H E C K S        
+  
+  
+ ***NOTES: DISTORTED ISOPARAMETRIC ELEMENTS: ANGLE BETWEEN ISOPARAMETRIC LINES 
+           IS LESS THAN 45 DEGREES OR GREATER THAN 135 DEGREES.
+  
+           TETRAHEDRAL QUALITY MEASURE: VOLUME OF TETRAHEDRON DIVIDED BY THE 
+           VOLUME OF EQUILATERAL TETRAHEDRON WITH SAME CIRCUMSPHERE RADIUS; 
+           0 FOR DEGENERATE TETRAHEDRON AND 1 FOR EQUILATERIAL TETRAHEDRON. IT 
+           IS RECOMMENDED THAT THE TETRAHEDRAL QUALITY MEASURE BE GREATER THAN 
+           0.02, THE MIN INTERIOR (DIHEDRAL) ANGLE BE GREATER THAN 10 DEGREES, 
+           AND THE MAX INTERIOR (DIHEDRAL) ANGLE BE LESS THAN 160 DEGREES. 
+  
+           MODIFIED TETRAHEDRAL QUALITY MEASURE: ANGLES BETWEEN THE TWO LINE 
+           SEGMENTS ON EACH EDGE; THE EDGES OF MODIFIED TETRAHEDRAL SHOULD BE 
+           AS STRAIGHT AS POSSIBLE. IT IS RECOMMENDED THAT THE ANGLE BETWEEN 
+           THE TWO LINE SEGMENTS ON EACH EDGE IS BETWEEN 160 AND 180 DEGREES. 
+  
+           TRIANGULAR QUALITY MEASURE: AREA OF TRIANGLE DIVIDED BY THE AREA OF 
+           EQUILATERAL TRIANGLE WITH SAME CIRCUMCIRCLE RADIUS; 0 FOR DEGENERATE 
+           TRIANGLE AND 1 FOR EQUILATERAL TRIANGLE. IT IS RECOMMENDED THAT THE
+           TRIANGULAR QUALITY MEASURE BE GREATER THAN 0.01, THE MIN INTERIOR 
+           ANGLE BE GREATER THAN 10 DEGREES, AND THE MAX INTERIOR ANGLE BE LESS 
+           THAN 160 DEGREES. 
+  
+           NODAL ADJUSTMENTS ARISING FROM CONTACT INTERACTIONS AND/OR TIE 
+           CONSTRAINTS CAN CAUSE SEVERE ELEMENT DISTORTION. IT MAY BE NECESSARY 
+           TO REMESH IN ORDER TO REDUCE THE AMOUNT OF ADJUSTMENT. 
+
+ ***WARNING: 139 elements are distorted. Either the isoparametric angles are 
+             out of the suggested limits or the triangular or tetrahedral 
+             quality measure is bad. The elements have been identified in 
+             element set WarnElemDistorted.
+  
+ --------------------------------------------------------------------------------
+ Distorted tetrahedral elements
+  
+         Element         Quality measure     Min angle        Max angle     Adjusted nodes 
+ ----------------------- ---------------- ---------------- ---------------- -------------- 
+      INNER-CLAMP-1.6831        0.0609439          5.06487          107.677       NO       
+      INNER-CLAMP-1.6832        0.0742596          3.50082          103.233       NO       
+      INNER-CLAMP-1.6833        0.0609439          2.98169          106.979       NO       
+      INNER-CLAMP-1.6888        0.0472179          7.30366          90.0122       NO       
+      INNER-CLAMP-1.6945        0.0783271          3.49768              90.       NO       
+      INNER-CLAMP-1.6949        0.0380834          4.09094          110.358       NO       
+      INNER-CLAMP-1.7007        0.0552306          4.40301          97.4395       NO       
+      INNER-CLAMP-1.7015         0.072752          3.37189          91.8688       NO       
+      INNER-CLAMP-1.7033         0.103156          9.77807          152.897       NO       
+      INNER-CLAMP-1.7054          0.07311           3.6175           91.347       NO       
+      INNER-CLAMP-1.7174        0.0821935          3.74461              90.       NO       
+      INNER-CLAMP-1.7290        0.0808927          3.60333          92.0171       NO       
+      INNER-CLAMP-1.7317      0.000473372          7.59662           166.36       NO       
+      INNER-CLAMP-1.7329        0.0563485          4.27255          97.5521       NO       
+      INNER-CLAMP-1.7331        0.0855427           5.2811          96.8145       NO       
+      INNER-CLAMP-1.7333        0.0708392          3.07495              90.       NO       
+      INNER-CLAMP-1.7336       0.00889272          16.7964          154.471       NO       
+      INNER-CLAMP-1.7337         0.053356          4.91149              90.       NO       
+      INNER-CLAMP-1.7342        0.0100715          15.6427          157.008       NO       
+      INNER-CLAMP-1.7417        0.0741339          3.23863              90.       NO       
+      INNER-CLAMP-1.7617        0.0731164          3.31593          103.775       NO       
+      INNER-CLAMP-1.8175        0.0807726          3.59521              90.       NO       
+      INNER-CLAMP-1.8176        0.0799361          3.51328              90.       NO       
+      INNER-CLAMP-1.8177        0.0740499          3.24431              90.       NO       
+      INNER-CLAMP-1.8245        0.0825821          3.76258              90.       NO       
+      INNER-CLAMP-1.8343        0.0782136          3.48328              90.       NO       
+      INNER-CLAMP-1.8344        0.0807726          3.66759          91.9068       NO       
+      INNER-CLAMP-1.8346        0.0744296          3.39888              90.       NO       
+      INNER-CLAMP-1.8349         0.071093          3.07905              90.       NO       
+      INNER-CLAMP-1.8350        0.0744296          3.63899          91.3863       NO       
+      INNER-CLAMP-1.8351        0.0599782          3.90901           102.94       NO       
+      INNER-CLAMP-1.8364        0.0763529          4.56214          96.5543       NO       
+      INNER-CLAMP-1.8369        0.0622084          3.95165          100.461       NO       
+      INNER-CLAMP-1.8374        0.0786675          3.65457              90.       NO       
+      INNER-CLAMP-1.8416        0.0781466          3.61249          91.6633       NO       
+      INNER-CLAMP-1.8448        0.0519755          4.63682          113.018       NO       
+      INNER-CLAMP-1.8449        0.0621139          3.38536          121.894       NO       
+      INNER-CLAMP-1.8453        0.0472179          3.03661              90.       NO       
+      INNER-CLAMP-1.8457        0.0711149          3.66756              90.       NO       
+      INNER-CLAMP-1.8459        0.0781466           3.5208              90.       NO       
+      INNER-CLAMP-1.8463        0.0470227          7.30532          90.1052       NO       
+      INNER-CLAMP-1.8469        0.0470227          3.01618          96.6474       NO       
+      INNER-CLAMP-1.8488        0.0554659          3.99505          127.796       NO       
+      INNER-CLAMP-1.8649        0.0123385          15.1303           144.07       NO       
+      INNER-CLAMP-1.8653        0.0176155          16.8036          147.874       NO       
+      INNER-CLAMP-1.8662        0.0639673          3.89764          131.349       NO       
+      INNER-CLAMP-1.8664        0.0731164          4.55205          100.324       NO       
+      INNER-CLAMP-1.8686        0.0470227          7.31381          90.1052       NO       
+      INNER-CLAMP-1.8694        0.0176155           7.6676          165.972       NO       
+      INNER-CLAMP-1.8695        0.0470227          3.03661          90.0056       NO       
+      INNER-CLAMP-1.8703        0.0766269          4.10586          99.8631       NO       
+      INNER-CLAMP-1.8707        0.0181541          12.9341           160.04       NO       
+      INNER-CLAMP-1.8709        0.0808927          3.66564              90.       NO       
+      INNER-CLAMP-1.8710        0.0745679          3.64064              90.       NO       
+      INNER-CLAMP-1.8717        0.0745679          3.39962          91.9041       NO       
+      INNER-CLAMP-1.8718      0.000642372          9.23181          166.773       NO       
+      INNER-CLAMP-1.8720         0.072752          3.62233              90.       NO       
+      INNER-CLAMP-1.8721        0.0572337          4.26171          96.2142       NO       
+      INNER-CLAMP-1.8722      0.000652023          7.79884          168.531       NO       
+      INNER-CLAMP-1.8723        0.0563485          5.38299          92.1401       NO       
+      INNER-CLAMP-1.8795        0.0766269          4.03477          97.2435       NO       
+      INNER-CLAMP-1.8898        0.0801173          3.51393          92.0851       NO       
+      INNER-CLAMP-1.8916        0.0837652          3.60764          101.393       NO       
+      INNER-CLAMP-1.9057          0.07311          3.38305              90.       NO       
+      INNER-CLAMP-1.9261        0.0799361          3.72784           91.743       NO       
+      INNER-CLAMP-1.9279        0.0801173          3.73787              90.       NO       
+      INNER-CLAMP-1.9427        0.0255907          7.14315          166.435       NO       
+      INNER-CLAMP-1.9436        0.0472179          7.29533              90.       NO       
+      INNER-CLAMP-1.9438        0.0767345          4.46574          90.0418       NO       
+     INNER-CLAMP-1.16378        0.0727682          3.30151          101.904       NO       
+     INNER-CLAMP-1.16452        0.0714685          5.31288          91.4945       NO       
+     INNER-CLAMP-1.16513        0.0125062          6.78078          163.464       NO       
+     INNER-CLAMP-1.16571        0.0813276          4.75985          107.134       NO       
+     INNER-CLAMP-1.16572        0.0115148          16.7936          153.933       NO       
+     INNER-CLAMP-1.16574        0.0740499          3.24431              90.       NO       
+     INNER-CLAMP-1.16595         0.071093          3.07905              90.       NO       
+     INNER-CLAMP-1.16637        0.0823217          3.56023          102.761       NO       
+     INNER-CLAMP-1.16649          0.07311           3.6181              90.       NO       
+     INNER-CLAMP-1.16772        0.0154584           11.553          162.704       NO       
+     INNER-CLAMP-1.16774        0.0757485          6.53032          102.065       NO       
+     INNER-CLAMP-1.16775       0.00826804          15.1172          148.412       NO       
+     INNER-CLAMP-1.17171        0.0781466          3.51896          91.8524       NO       
+     INNER-CLAMP-1.17172        0.0781466          3.61391              90.       NO       
+     INNER-CLAMP-1.17175        0.0786676          3.65457              90.       NO       
+     INNER-CLAMP-1.17194         0.053356          4.91149              90.       NO       
+     INNER-CLAMP-1.17196       0.00110823          8.21078          160.045       NO       
+     INNER-CLAMP-1.17220       0.00483204          6.03977          166.242       NO       
+     INNER-CLAMP-1.17225         0.066927          4.55661          92.8396       NO       
+     INNER-CLAMP-1.17364        0.0472179          7.29533              90.       NO       
+     INNER-CLAMP-1.17386        0.0782136          3.48328              90.       NO       
+     INNER-CLAMP-1.17773        0.0470227          3.03661          90.0056       NO       
+     INNER-CLAMP-1.17790        0.0744296          3.63969              90.       NO       
+     INNER-CLAMP-1.17814       0.00403809          8.02051          166.287       NO       
+     INNER-CLAMP-1.17937        0.0472179          3.01624          96.6364       NO       
+     INNER-CLAMP-1.17938        0.0507663          4.50299              90.       NO       
+     INNER-CLAMP-1.17942        0.0587094          3.83532          103.894       NO       
+     INNER-CLAMP-1.17960        0.0693677          3.91505          97.1256       NO       
+     INNER-CLAMP-1.17964        0.0697351          3.42135              90.       NO       
+     INNER-CLAMP-1.17979        0.0745679          3.63992          91.3926       NO       
+     INNER-CLAMP-1.18000          0.07311          3.38135          91.8606       NO       
+     INNER-CLAMP-1.18058        0.0825821          3.76258              90.       NO       
+     INNER-CLAMP-1.18070        0.0780466          3.65837              90.       NO       
+     INNER-CLAMP-1.18137        0.0779866          3.62612          91.6311       NO       
+     INNER-CLAMP-1.18214        0.0711149          3.66756              90.       NO       
+     INNER-CLAMP-1.18234        0.0808927          3.60562              90.       NO       
+     INNER-CLAMP-1.18277        0.0573326           2.4469              90.       NO       
+     INNER-CLAMP-1.18279        0.0595419           2.8031              90.       NO       
+     INNER-CLAMP-1.18280        0.0507663          3.03149          93.3266       NO       
+     INNER-CLAMP-1.18291        0.0807726          3.66956              90.       NO       
+     INNER-CLAMP-1.18297        0.0801173           3.7363          91.7589       NO       
+     INNER-CLAMP-1.18299        0.0821936          3.74461              90.       NO       
+     INNER-CLAMP-1.18303        0.0799361          3.72937              90.       NO       
+     INNER-CLAMP-1.18305        0.0807726          3.59292          92.0155       NO       
+     INNER-CLAMP-1.18310        0.0799361          3.51082          92.0688       NO       
+     INNER-CLAMP-1.18317        0.0744296          3.39707          91.9022       NO       
+     INNER-CLAMP-1.18329         0.011605          16.5019          155.417       NO       
+     INNER-CLAMP-1.18331         0.065845          3.82031          104.414       NO       
+     INNER-CLAMP-1.18339        0.0779866          3.50472              90.       NO       
+     INNER-CLAMP-1.18362        0.0470227          7.31381          90.1052       NO       
+     INNER-CLAMP-1.18409       0.00365534          6.88227           168.17       NO       
+     INNER-CLAMP-1.18472        0.0470227          3.01618          96.6474       NO       
+     INNER-CLAMP-1.18473        0.0712592          4.40343          102.138       NO       
+     INNER-CLAMP-1.18478        0.0184086           16.956          139.725       NO       
+     INNER-CLAMP-1.18482        0.0496715          4.80776          116.865       NO       
+     INNER-CLAMP-1.18513        0.0693677           4.4467          99.6364       NO       
+     INNER-CLAMP-1.18515        0.0470227          7.30532          90.1052       NO       
+     INNER-CLAMP-1.18516        0.0779806          3.58172          94.5582       NO       
+     INNER-CLAMP-1.18518        0.0783271          3.49768              90.       NO       
+     INNER-CLAMP-1.18558        0.0830576          5.54735          91.2231       NO       
+     INNER-CLAMP-1.18706        0.0779806          4.59497          90.9717       NO       
+     INNER-CLAMP-1.18707        0.0801173          3.51646              90.       NO       
+     INNER-CLAMP-1.18803        0.0745679          3.40144              90.       NO       
+     INNER-CLAMP-1.18856        0.0622734           3.6319          122.808       NO       
+     INNER-CLAMP-1.18890       0.00146408          6.17428          161.705       NO       
+     INNER-CLAMP-1.18913         0.065845          4.90709          100.554       NO       
+     INNER-CLAMP-1.18975        0.0808927          3.66361          91.9295       NO       
+     INNER-CLAMP-1.18976        0.0727682          4.47869           103.36       NO       
+       RIGHT-ARM-1.16128        0.0220383          8.22219          167.173       NO       
+       RIGHT-ARM-1.16329        0.0220383          8.22219          167.173       NO       
+  
+  
+  *step, name=loading, nlgeom=NO
+  *step, name=loading, nlgeom=NO
+  *output, field
+  *output, history
+  *output, history, variable=PRESELECT
+  *step, name=loading, nlgeom=NO
+  *step, name=loading, nlgeom=NO
+  *static
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *dsload
+  *dsload
+  *output, field
+  *nodeoutput, variable=PRESELECT
+  *elementoutput, directions=YES
+  *contactoutput, variable=PRESELECT
+  *nodeoutput, nset=ASSEMBLY_WIRE-1-SET-2
+  *output, history
+  *elementoutput, elset=ASSEMBLY_WIRE-1-SET-2
+  *elementoutput, elset=ASSEMBLY_WIRE-2-SET-1
+  *elementoutput, elset=ASSEMBLY_WIRE-3-SET-1
+  *elementoutput, elset=ASSEMBLY_WIRE-4-SET-1
+  *output, history, variable=PRESELECT
+  *endstep
+
+ ***WARNING: STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS 
+             ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.
+
+ ***WARNING: STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS 
+             ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.
+
+ ***WARNING: STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS 
+             ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.
+
+ ***WARNING: STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS 
+             ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.
+
+ ***WARNING: STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS 
+             ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.
+
+ ***NOTE: OUTPUT REQUEST PE IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+
+ ***NOTE: OUTPUT REQUEST PEEQ IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+
+ ***NOTE: OUTPUT REQUEST PEMAG IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+
+ ***WARNING: STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS 
+             ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.
+
+ ***NOTE: OUTPUT REQUEST PE IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+
+ ***NOTE: OUTPUT REQUEST PEEQ IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+
+ ***NOTE: OUTPUT REQUEST PEMAG IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+
+ ***WARNING: STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS 
+             ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.
+
+ ***NOTE: OUTPUT REQUEST PE IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+
+ ***NOTE: OUTPUT REQUEST PEEQ IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+
+ ***NOTE: OUTPUT REQUEST PEMAG IS NOT AVAILABLE FOR THE MATERIAL MATERIAL-1
+  *boundary
+  *boundary
+  *boundary
+  *step, name=loading, nlgeom=NO
+  *static
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *boundary, op=NEW
+  *endstep
+
+ ***WARNING: OVERCONSTRAINT CHECKS: THERE ARE 13007 BOUNDARY CONDITIONS 
+             SPECIFIED IN THIS MODEL. OVERCONSTRAINT CHECKS FOR BOUNDARY 
+             CONDITIONS SPECIFIED ON SECONDARY NODES OF RIGID BODIES, OF *TIE 
+             OPTIONS, OR OF *COUPLING OPTIONS REQUIRE 5 MB OF MEMORY. IF THIS 
+             IS A PROBLEM, PLEASE TURN OFF OVERCONSTRAINT CHECKS USING 
+             *CONSTRAINT CONTROLS, NO CHECKS or INCREASE THE MEMORY USED BY THE 
+             PRE-PROCESSOR.
+
+     - (RAMP) OR (STEP) - INDICATE USE OF DEFAULT AMPLITUDES ASSOCIATED WITH THE STEP
+
+     - (RAMP) OR (STEP) - INDICATE USE OF DEFAULT AMPLITUDES ASSOCIATED WITH THE STEP
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                 86986
+          NUMBER OF NODES IS                                   130270
+          NUMBER OF NODES DEFINED BY THE USER                  130235
+          NUMBER OF INTERNAL NODES GENERATED BY THE PROGRAM        35
+          TOTAL NUMBER OF VARIABLES IN THE MODEL               394557
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =      3.0    
+       SYSTEM TIME (SEC)    =     0.10    
+       TOTAL CPU TIME (SEC) =      3.1    
+       WALLCLOCK TIME (SEC) =            3
+1
+
+   Abaqus 2025                                  Date 03-Dec-2026   Time 08:43:49
+   For use by UNIVERSITETET I AGDER under license from Dassault Systemes or its subsidiary.
+
+                                                                                               STEP    1  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       1     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                 1.00    
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-05
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          1.89E+12              812               5278
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+
+
+          THE ANALYSIS HAS BEEN COMPLETED
+
+
+
+                              ANALYSIS COMPLETE
+                              WITH     10 WARNING MESSAGES ON THE DAT FILE
+                              AND       1 WARNING MESSAGES ON THE MSG FILE
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     3.12E+02
+       SYSTEM TIME (SEC)    =      6.0    
+       TOTAL CPU TIME (SEC) =     3.18E+02
+       WALLCLOCK TIME (SEC) =          322

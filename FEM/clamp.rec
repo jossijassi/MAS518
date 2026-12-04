@@ -1,0 +1,615 @@
+# -*- coding: mbcs -*-
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Academic Teaching license is limited to 250000 nodes.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'ERROR DURING PART, INSTANCE AND ASSEMBLY PROCESSING', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ABORTED, {
+    'message': 'Analysis phase failed due to errors', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=3.0)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '3 elements are connector elements that are connected to ground. The elements are identified in element set WarnConToGround.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '178 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'OVERCONSTRAINT CHECKS: THERE ARE 13007 BOUNDARY CONDITIONS SPECIFIED IN THIS MODEL. OVERCONSTRAINT CHECKS FOR BOUNDARY CONDITIONS SPECIFIED ON SECONDARY NODES OF RIGID BODIES, OF *TIE OPTIONS, OR OF *COUPLING OPTIONS REQUIRE 5 MB OF MEMORY. IF THIS IS A PROBLEM, PLEASE TURN OFF OVERCONSTRAINT CHECKS USING *CONSTRAINT CONTROLS, NO CHECKS or INCREASE THE MEMORY USED BY THE PRE-PROCESSOR.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\Student\\Downloads\\mas518\\static.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 4100})
+mdb.jobs['static']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'THERE ARE 4 UNCONNECTED REGIONS IN THE MODEL.', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MEMORY_ESTIMATE, {'memory': 10407.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(PHYSICAL_MEMORY, {'physical_memory': 32400.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MINIMUM_MEMORY, {'minimum_memory': 1508.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.models['static2'].rootAssembly.sectionAssignments[5].suppress()
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STATUS, {'step': 1, 'increment': 1, 'attempts': 1, 
+    'severe': 2, 'equilibrium': 0, 'iterations': 2, 'totalTime': 1.0, 
+    'stepTime': 1.0, 'timeIncrement': 1.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(END_STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_COMPLETED, {'time': 'Thu Dec  3 09:56:55 2026', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=1.5)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].parts['right-arm'].deleteMesh()
+mdb.models['static2'].parts['right-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=5.0)
+mdb.models['static2'].parts['right-arm'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Academic Teaching license is limited to 250000 nodes.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'ERROR DURING PART, INSTANCE AND ASSEMBLY PROCESSING', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ABORTED, {
+    'message': 'Analysis phase failed due to errors', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.0)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Academic Teaching license is limited to 250000 nodes.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'ERROR DURING PART, INSTANCE AND ASSEMBLY PROCESSING', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ABORTED, {
+    'message': 'Analysis phase failed due to errors', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.2)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Academic Teaching license is limited to 250000 nodes.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'ERROR DURING PART, INSTANCE AND ASSEMBLY PROCESSING', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ABORTED, {
+    'message': 'Analysis phase failed due to errors', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.5)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '2 elements are connector elements that are connected to ground. The elements are identified in element set WarnConToGround.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '205 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'NODE SET ASSEMBLY_M_SET-39 HAS NO MEMBERS AND WILL BE IGNORED.  NODES DEFINED IN THIS SET MAY HAVE BEEN DELETED BECAUSE THEY WERE NOT CONNECTED TO ANY ELEMENTS.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'NODE SET ASSEMBLY_WIRE-6-SET-2 HAS NO MEMBERS AND WILL BE IGNORED.  NODES DEFINED IN THIS SET MAY HAVE BEEN DELETED BECAUSE THEY WERE NOT CONNECTED TO ANY ELEMENTS.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\Student\\Downloads\\mas518\\static.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 10656})
+mdb.jobs['static']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'THERE ARE 3 UNCONNECTED REGIONS IN THE MODEL.', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MEMORY_ESTIMATE, {'memory': 10773.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(PHYSICAL_MEMORY, {'physical_memory': 32400.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MINIMUM_MEMORY, {'minimum_memory': 1321.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STATUS, {'step': 1, 'increment': 1, 'attempts': 1, 
+    'severe': 1, 'equilibrium': 1, 'iterations': 2, 'totalTime': 1.0, 
+    'stepTime': 1.0, 'timeIncrement': 1.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(END_STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_COMPLETED, {'time': 'Thu Dec  3 10:15:25 2026', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=1.5)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].parts['left-arm'].deleteMesh()
+mdb.models['static2'].parts['left-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=7.5)
+mdb.models['static2'].parts['left-arm'].generateMesh()
+mdb.models['static2'].parts['right-arm'].deleteMesh()
+mdb.models['static2'].parts['right-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=7.5)
+mdb.models['static2'].parts['right-arm'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Academic Teaching license is limited to 250000 nodes.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'ERROR DURING PART, INSTANCE AND ASSEMBLY PROCESSING', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ABORTED, {
+    'message': 'Analysis phase failed due to errors', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['left-arm'].deleteMesh()
+mdb.models['static2'].parts['left-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=10.0)
+mdb.models['static2'].parts['left-arm'].generateMesh()
+mdb.models['static2'].parts['right-arm'].deleteMesh()
+mdb.models['static2'].parts['right-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=10.0)
+mdb.models['static2'].parts['right-arm'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Academic Teaching license is limited to 250000 nodes.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'ERROR DURING PART, INSTANCE AND ASSEMBLY PROCESSING', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ABORTED, {
+    'message': 'Analysis phase failed due to errors', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.0)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Academic Teaching license is limited to 250000 nodes.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'ERROR DURING PART, INSTANCE AND ASSEMBLY PROCESSING', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ABORTED, {
+    'message': 'Analysis phase failed due to errors', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ERROR, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_ABORTED, {
+    'message': 'Analysis Input File Processor exited with an error - Please see the  static.dat file for possible error messages if the file exists.', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.3)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.25)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.15)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.25)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '2 elements are connector elements that are connected to ground. The elements are identified in element set WarnConToGround.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '234 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'NODE SET ASSEMBLY_M_SET-39 HAS NO MEMBERS AND WILL BE IGNORED.  NODES DEFINED IN THIS SET MAY HAVE BEEN DELETED BECAUSE THEY WERE NOT CONNECTED TO ANY ELEMENTS.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'NODE SET ASSEMBLY_WIRE-6-SET-2 HAS NO MEMBERS AND WILL BE IGNORED.  NODES DEFINED IN THIS SET MAY HAVE BEEN DELETED BECAUSE THEY WERE NOT CONNECTED TO ANY ELEMENTS.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\Student\\Downloads\\mas518\\static.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 10032})
+mdb.jobs['static']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'THERE ARE 3 UNCONNECTED REGIONS IN THE MODEL.', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MEMORY_ESTIMATE, {'memory': 13700.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(PHYSICAL_MEMORY, {'physical_memory': 32400.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MINIMUM_MEMORY, {'minimum_memory': 1534.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STATUS, {'step': 1, 'increment': 1, 'attempts': 1, 
+    'severe': 1, 'equilibrium': 1, 'iterations': 2, 'totalTime': 1.0, 
+    'stepTime': 1.0, 'timeIncrement': 1.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(END_STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_COMPLETED, {'time': 'Thu Dec  3 10:35:41 2026', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.0)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].parts['left-arm'].deleteMesh()
+mdb.models['static2'].parts['left-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=15.0)
+mdb.models['static2'].parts['left-arm'].generateMesh()
+mdb.models['static2'].parts['right-arm'].deleteMesh()
+mdb.models['static2'].parts['right-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=15.0)
+mdb.models['static2'].parts['right-arm'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=5.0)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].parts['inner-clamp'].deleteMesh()
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=1.0)
+mdb.models['static2'].parts['left-arm'].deleteMesh()
+mdb.models['static2'].parts['left-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=5.0)
+mdb.models['static2'].parts['left-arm'].generateMesh()
+mdb.models['static2'].parts['right-arm'].deleteMesh()
+mdb.models['static2'].parts['right-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=5.0)
+mdb.models['static2'].parts['right-arm'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.5)
+mdb.models['static2'].parts['right-arm'].generateMesh()
+mdb.models['static2'].parts['inner-clamp'].seedEdgeBySize(constraint=FINER, 
+    deviationFactor=0.1, edges=
+    mdb.models['static2'].parts['inner-clamp'].edges.getSequenceFromMask((
+    '[#2080 #40100000 ]', ), ), minSizeFactor=0.1, size=1.0)
+mdb.models['static2'].parts['inner-clamp'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=5.0)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].parts['inner-clamp'].deleteMesh(regions=
+    mdb.models['static2'].parts['inner-clamp'].cells.getSequenceFromMask((
+    '[#a ]', ), ))
+mdb.models['static2'].parts['inner-clamp'].seedEdgeBySize(constraint=FINER, 
+    deviationFactor=0.1, edges=
+    mdb.models['static2'].parts['inner-clamp'].edges.getSequenceFromMask((
+    '[#0 #10000 #0 #18000000 #0:3 #800 ]', ), ), minSizeFactor=0.1, size=1.0)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '2 elements are connector elements that are connected to ground. The elements are identified in element set WarnConToGround.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '87 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'NODE SET ASSEMBLY_M_SET-39 HAS NO MEMBERS AND WILL BE IGNORED.  NODES DEFINED IN THIS SET MAY HAVE BEEN DELETED BECAUSE THEY WERE NOT CONNECTED TO ANY ELEMENTS.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'NODE SET ASSEMBLY_WIRE-6-SET-2 HAS NO MEMBERS AND WILL BE IGNORED.  NODES DEFINED IN THIS SET MAY HAVE BEEN DELETED BECAUSE THEY WERE NOT CONNECTED TO ANY ELEMENTS.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'OVERCONSTRAINT CHECKS: THERE ARE 13007 BOUNDARY CONDITIONS SPECIFIED IN THIS MODEL. OVERCONSTRAINT CHECKS FOR BOUNDARY CONDITIONS SPECIFIED ON SECONDARY NODES OF RIGID BODIES, OF *TIE OPTIONS, OR OF *COUPLING OPTIONS REQUIRE 5 MB OF MEMORY. IF THIS IS A PROBLEM, PLEASE TURN OFF OVERCONSTRAINT CHECKS USING *CONSTRAINT CONTROLS, NO CHECKS or INCREASE THE MEMORY USED BY THE PRE-PROCESSOR.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\Student\\Downloads\\mas518\\static.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 15612})
+mdb.jobs['static']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'THERE ARE 3 UNCONNECTED REGIONS IN THE MODEL.', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MEMORY_ESTIMATE, {'memory': 5418.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(PHYSICAL_MEMORY, {'physical_memory': 32400.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MINIMUM_MEMORY, {'minimum_memory': 839.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].deleteMesh(regions=
+    mdb.models['static2'].parts['inner-clamp'].cells.getSequenceFromMask((
+    '[#2 ]', ), ))
+mdb.models['static2'].parts['inner-clamp'].seedEdgeBySize(constraint=FINER, 
+    deviationFactor=0.1, edges=
+    mdb.models['static2'].parts['inner-clamp'].edges.getSequenceFromMask((
+    '[#0:7 #1000 ]', ), ), minSizeFactor=0.1, size=1.0)
+mdb.models['static2'].parts['inner-clamp'].deleteMesh(regions=
+    mdb.models['static2'].parts['inner-clamp'].cells.getSequenceFromMask((
+    '[#8 ]', ), ))
+mdb.models['static2'].parts['inner-clamp'].seedEdgeBySize(constraint=FINER, 
+    deviationFactor=0.1, edges=
+    mdb.models['static2'].parts['inner-clamp'].edges.getSequenceFromMask((
+    '[#0:3 #4000000 ]', ), ), minSizeFactor=0.1, size=1.0)
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STATUS, {'step': 1, 'increment': 1, 'attempts': 1, 
+    'severe': 1, 'equilibrium': 1, 'iterations': 2, 'totalTime': 1.0, 
+    'stepTime': 1.0, 'timeIncrement': 1.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(END_STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(JOB_COMPLETED, {'time': 'Thu Dec  3 10:48:57 2026', 
+    'jobName': 'static'})
+mdb.models['static2'].parts['inner-clamp'].seedEdgeBySize(constraint=FINER, 
+    deviationFactor=0.1, edges=
+    mdb.models['static2'].parts['inner-clamp'].edges.getSequenceFromMask((
+    '[#0 #800 #20 ]', ), ), minSizeFactor=0.1, size=1.0)
+mdb.models['static2'].parts['inner-clamp'].generateMesh()
+mdb.models['static2'].rootAssembly.regenerate()
+mdb.jobs['static'].submit(consistencyChecking=OFF)
+mdb.jobs['static']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 0})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '2 elements are connector elements that are connected to ground. The elements are identified in element set WarnConToGround.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': '87 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'NODE SET ASSEMBLY_M_SET-39 HAS NO MEMBERS AND WILL BE IGNORED.  NODES DEFINED IN THIS SET MAY HAVE BEEN DELETED BECAUSE THEY WERE NOT CONNECTED TO ANY ELEMENTS.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'NODE SET ASSEMBLY_WIRE-6-SET-2 HAS NO MEMBERS AND WILL BE IGNORED.  NODES DEFINED IN THIS SET MAY HAVE BEEN DELETED BECAUSE THEY WERE NOT CONNECTED TO ANY ELEMENTS.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'STRAIN OUTPUT REQUEST LE IS NOT VALID FOR SOME ELEMENTS IN THIS ANALYSIS. THIS REQUEST IS SWITCHED TO THE STRAIN MEASURE, E.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'OVERCONSTRAINT CHECKS: THERE ARE 13007 BOUNDARY CONDITIONS SPECIFIED IN THIS MODEL. OVERCONSTRAINT CHECKS FOR BOUNDARY CONDITIONS SPECIFIED ON SECONDARY NODES OF RIGID BODIES, OF *TIE OPTIONS, OR OF *COUPLING OPTIONS REQUIRE 5 MB OF MEMORY. IF THIS IS A PROBLEM, PLEASE TURN OFF OVERCONSTRAINT CHECKS USING *CONSTRAINT CONTROLS, NO CHECKS or INCREASE THE MEMORY USED BY THE PRE-PROCESSOR.', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\Student\\Downloads\\mas518\\static.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'static', 'clientHost': 'MININT-H3ESSJ0', 'handle': 22144})
+mdb.jobs['static']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'static'})
+mdb.jobs['static']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(WARNING, {
+    'message': 'THERE ARE 3 UNCONNECTED REGIONS IN THE MODEL.', 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MEMORY_ESTIMATE, {'memory': 5418.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(PHYSICAL_MEMORY, {'physical_memory': 32400.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})
+mdb.jobs['static']._Message(MINIMUM_MEMORY, {'minimum_memory': 839.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'static'})

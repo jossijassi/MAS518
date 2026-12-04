@@ -1,0 +1,172 @@
+1
+
+   Abaqus 2025                                  Date 02-Dec-2026   Time 17:17:19
+   For use by UNIVERSITETET I AGDER under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes Americas Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine MININT-H3ESSJ0 
+                          you are authorized to run
+                          Abaqus/Standard until 31-Jan-2027
+
+                          Your site id is: 200000000064861 
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                       Abaqus 2025                       * 
+                *                                                         * 
+                *       BUILD ID: 2024_09_20-15.00.46 RELr427 198590      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2025 manuals                            * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *   This program may not be used for commercial purposes  * 
+                *           without payment of a commercial fee.          * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *Element, type=C3D10
+  *Elset, elset=ASSEMBLY_INNER-CLAMP-1__PICKEDSET2
+  *Element, type=C3D10
+  *Elset, elset=ASSEMBLY_LEFT-ARM-1__PICKEDSET2
+  *Element, type=C3D10
+  *Elset, elset=ASSEMBLY_RIGHT-ARM-1__PICKEDSET2
+  *Element, type=CONN3D2
+  *Elset, elset=ASSEMBLY_SET-18
+  *Elset, elset=ASSEMBLY_SET-19
+  *Elset, elset=ASSEMBLY_SET-20
+  *Elset, elset=ASSEMBLY_SET-27
+  *Elset, elset=ASSEMBLY_SET-28
+  *Elset, elset=ASSEMBLY_SET-29
+  *Elset, elset=ASSEMBLY_SET-30
+  *Elset, elset=ASSEMBLY_SET-31
+  *Elset, elset=ASSEMBLY_SET-42
+  *Elset, elset=ASSEMBLY_SET-43
+  *Elset, elset=ASSEMBLY_SET-44
+  *Elset, elset=ASSEMBLY_S_SET-1
+  *Elset, elset=ASSEMBLY_S_SET-11
+  *Elset, elset=ASSEMBLY_S_SET-21
+  *Elset, elset=ASSEMBLY_S_SET-23
+  *Elset, elset=ASSEMBLY_S_SET-3
+  *Elset, elset=ASSEMBLY_S_SET-5
+  *Elset, elset=ASSEMBLY_S_SET-7
+  *Elset, elset=ASSEMBLY_S_SET-9
+  *Elset, elset=ASSEMBLY_WIRE-1-SET-2
+  *Elset, elset=ASSEMBLY_WIRE-2-SET-1
+  *Elset, elset=ASSEMBLY_WIRE-3-SET-1
+  *Elset, elset=ASSEMBLY_WIRE-4-SET-1
+  *Elset, elset=ASSEMBLY_WIRE-5-SET-1
+  *Elset, elset=ASSEMBLY_WIRE-6-SET-2
+  *Elset, elset=ASSEMBLY_WIRE-7-SET-1
+  *Elset, elset=ASSEMBLY__SURF-1_S1
+  *Elset, elset=ASSEMBLY__SURF-1_S2
+  *Elset, elset=ASSEMBLY__SURF-1_S3
+  *Elset, elset=ASSEMBLY__SURF-1_S4
+  *Elset, elset=ASSEMBLY__SURF-2_S1
+  *Elset, elset=ASSEMBLY__SURF-2_S2
+  *Elset, elset=ASSEMBLY__SURF-2_S3
+  *Elset, elset=ASSEMBLY__SURF-2_S4
+  *Elset, elset=ASSEMBLY__SURF-3_S1
+  *Elset, elset=ASSEMBLY__SURF-3_S2
+  *Elset, elset=ASSEMBLY__SURF-3_S3
+  *Elset, elset=ASSEMBLY__SURF-3_S4
+  *Elset, elset=ASSEMBLY__S_SURF-4_S1
+  *Elset, elset=ASSEMBLY__S_SURF-4_S2
+  *Elset, elset=ASSEMBLY__S_SURF-4_S3
+  *Elset, elset=ASSEMBLY__S_SURF-4_S4
+  *Elset, elset=ASSEMBLY__S_SURF-5_S3
+  *Elset, elset=ASSEMBLY__S_SURF-6_S1
+  *Elset, elset=ASSEMBLY__S_SURF-6_S2
+  *Elset, elset=ASSEMBLY__S_SURF-6_S3
+  *Elset, elset=ASSEMBLY__S_SURF-6_S4
+  *Elset, elset=ASSEMBLY__S_SURF-7_S3
+  *Elset, elset=ASSEMBLY__S_SURF-8_S1
+  *Elset, elset=ASSEMBLY__S_SURF-8_S2
+  *Elset, elset=ASSEMBLY__S_SURF-8_S3
+  *Elset, elset=ASSEMBLY__S_SURF-8_S4
+  *Elset, elset=ASSEMBLY__S_SURF-9_S1
+  *Elset, elset=ASSEMBLY__S_SURF-9_S2
+  *Elset, elset=ASSEMBLY__S_SURF-9_S3
+  *Elset, elset=ASSEMBLY__S_SURF-9_S4
+  *heading
+
+ ***WARNING: 3 elements are connector elements that are connected to ground. 
+             The elements are identified in element set WarnConToGround.
+  *material, name=MATERIAL-1
+  *density
+  *elastic
+  *connectorsection, elset=ASSEMBLY_WIRE-2-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-1-SET-2
+  *connectorsection, elset=ASSEMBLY_WIRE-3-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-4-SET-1
+  *connectorsection, elset=ASSEMBLY_WIRE-5-SET-1, behavior=VEGG
+  *connectorsection, elset=ASSEMBLY_WIRE-6-SET-2, behavior=VEGG-VENSTRE
+  *connectorsection, elset=ASSEMBLY_WIRE-7-SET-1, behavior=VEGG-H YRE
+  *connectorbehavior, name=VEGG
+  *connectorstop, component=2
+  *connectorbehavior, name=VEGG-VENSTRE
+  *connectorstop, component=1
+  *connectorbehavior, name=VEGG-H YRE
+  *connectorstop, component=1
+  *orientation, name="ASSEMBLY_Datum csys-5"
+  *orientation, name="ASSEMBLY_Datum csys-6"
+  *orientation, name="ASSEMBLY_Datum csys-2"
+  *orientation, name="ASSEMBLY_Datum csys-3"
+  *solidsection, elset=ASSEMBLY_INNER-CLAMP-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_LEFT-ARM-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_RIGHT-ARM-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_INNER-CLAMP-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_LEFT-ARM-1__PICKEDSET2, material=MATERIAL-1
+  *solidsection, elset=ASSEMBLY_RIGHT-ARM-1__PICKEDSET2, material=MATERIAL-1

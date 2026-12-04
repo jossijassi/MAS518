@@ -1,0 +1,13 @@
+******Free Body Cuts******
+
+Number of active free bodies = 1
+
+Name = Y-Plane
+Step label = loading
+Step = 0
+Frame = 1
+Time = +1.000e+00
+Resultant force = -2.268e+01 +5.179e+02 -1.050e+03
+Resultant moment = -5.904e+04 -2.294e+03 -1.334e+02
+Summation point = +5.449e-04 +1.053e+02 -2.490e-01
+
