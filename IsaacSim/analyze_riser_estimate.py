@@ -1,11 +1,10 @@
 """Evaluates the riser detection from a CSV log written by riser_estimate_logger.py.
 Run with normal python after a simulation run:  python3 analyze_riser_estimate.py
 
-Prints the error statistics and saves four figures for the report:
+Prints the error statistics and saves three figures for the report:
     riser_estimate_xy.pdf          true and estimated x(t) and y(t)
     riser_estimate_error.pdf       position error over time
     riser_error_vs_speed.pdf       error against riser speed, split along and across the motion
-    riser_error_vs_distance.pdf    error against the distance between the lidar and the riser
 
 Why the error is split along and across the motion:
     The lidar sweeps the riser over a short time, while the whole scan carries one timestamp. If the
@@ -24,9 +23,23 @@ CSV_PATH = os.path.join(SCRIPT_FOLDER, "logs", "riser_estimate.csv")
 FIGURE_FOLDER = os.path.join(SCRIPT_FOLDER, "logs")
 SKIP_FIRST_SECONDS = 2.0        # leave out the start of the run, before the sensor and the node are running
 FIGURE_SIZE_INCHES = (6.5, 4.5) # fits the text width of an A4 report
-LIDAR_POSITION_XY = (2.15, 2.85)  # [m] world position of the lidar, LIDAR_POS in sim_config.py
 MINIMUM_SPEED_FOR_DIRECTION = 0.02  # [m/s] below this the direction of motion is too uncertain to split the error
 SPEED_BIN_WIDTH = 0.1           # [m/s] width of the speed bins in the printed table
+
+# sizes of text, lines and points in the figures, chosen to stay readable when scaled to the text width
+FONT_SIZE = 14
+LINE_WIDTH_TRUTH = 2.5
+LINE_WIDTH_ESTIMATE = 2.0
+LINE_WIDTH_FIT = 2.5
+SCATTER_POINT_SIZE = 16
+plt.rcParams.update({
+    "font.size": FONT_SIZE,
+    "axes.titlesize": FONT_SIZE + 1,
+    "axes.labelsize": FONT_SIZE + 1,
+    "xtick.labelsize": FONT_SIZE,
+    "ytick.labelsize": FONT_SIZE,
+    "legend.fontsize": FONT_SIZE - 1,
+})
 
 
 def load_log(csv_path):
@@ -81,9 +94,6 @@ def main():
     error_along_motion = error_x * direction_x + error_y * direction_y      # > 0: estimate ahead of the riser
     error_across_motion = -error_x * direction_y + error_y * direction_x
 
-    # distance between the lidar and the riser center
-    distance_to_lidar = np.hypot(truth_x - LIDAR_POSITION_XY[0], truth_y - LIDAR_POSITION_XY[1])
-
     # ------------------------------------------------------------------ overall statistics
     duration = time[-1] - time[0]
     detection_share = len(log["t"]) / scans_published if scans_published else float("nan")
@@ -125,24 +135,17 @@ def main():
                   f"{np.sqrt(np.mean(error_distance[in_bin] ** 2)) * 1000:14.1f}  "
                   f"{np.max(error_distance[in_bin]) * 1000:14.1f}")
 
-    # ------------------------------------------------------------------ error against distance
-    distance_slope, distance_intercept, distance_correlation = fit_line(distance_to_lidar, error_distance)
-    print("\nError against distance to the lidar")
-    print(f"  Distance range:          {np.min(distance_to_lidar):.2f} to {np.max(distance_to_lidar):.2f} m")
-    print(f"  Fit:                     error = {distance_slope * 1000:+.1f} mm per m * distance "
-          f"{distance_intercept * 1000:+.1f} mm   (r = {distance_correlation:.2f})")
-
     relative_time = time - time[0]
 
     # ------------------------------------------------------------------ figure 1: x(t) and y(t)
     figure, (axis_x, axis_y) = plt.subplots(2, 1, sharex=True, figsize=FIGURE_SIZE_INCHES)
-    axis_x.plot(relative_time, truth_x, color="black", linewidth=1.5, label="Ground truth")
-    axis_x.plot(relative_time, estimate_x, color="tab:blue", linewidth=1.0, linestyle="--", label="Estimate")
+    axis_x.plot(relative_time, truth_x, color="black", linewidth=LINE_WIDTH_TRUTH, label="Ground truth")
+    axis_x.plot(relative_time, estimate_x, color="tab:blue", linewidth=LINE_WIDTH_ESTIMATE, linestyle="--", label="Estimate")
     axis_x.set_ylabel("$x$ [m]")
-    axis_x.legend(loc="upper right")
+    axis_x.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)   # above the plot, clear of the curves
     axis_x.grid(True, alpha=0.3)
-    axis_y.plot(relative_time, truth_y, color="black", linewidth=1.5)
-    axis_y.plot(relative_time, estimate_y, color="tab:blue", linewidth=1.0, linestyle="--")
+    axis_y.plot(relative_time, truth_y, color="black", linewidth=LINE_WIDTH_TRUTH)
+    axis_y.plot(relative_time, estimate_y, color="tab:blue", linewidth=LINE_WIDTH_ESTIMATE, linestyle="--")
     axis_y.set_ylabel("$y$ [m]")
     axis_y.set_xlabel("Time [s]")
     axis_y.grid(True, alpha=0.3)
@@ -151,45 +154,30 @@ def main():
 
     # ------------------------------------------------------------------ figure 2: error over time
     figure, axis_error = plt.subplots(figsize=(FIGURE_SIZE_INCHES[0], FIGURE_SIZE_INCHES[1] * 0.6))
-    axis_error.plot(relative_time, error_distance * 1000, color="tab:blue", linewidth=1.0, label="Position error")
-    axis_speed = axis_error.twinx()                  # speed on a second axis, to show that they follow each other
-    axis_speed.plot(relative_time, speed, color="gray", linewidth=1.0, alpha=0.6, label="Riser speed")
+    axis_error.plot(relative_time, error_distance * 1000, color="tab:blue", linewidth=LINE_WIDTH_ESTIMATE)
     axis_error.set_xlabel("Time [s]")
     axis_error.set_ylabel("Position error [mm]")
-    axis_speed.set_ylabel("Speed [m/s]", color="gray")
     axis_error.grid(True, alpha=0.3)
-    lines = axis_error.get_lines() + axis_speed.get_lines()
-    axis_error.legend(lines, [line.get_label() for line in lines], loc="upper right")
     figure.tight_layout()
     figure.savefig(os.path.join(FIGURE_FOLDER, "riser_estimate_error.pdf"))
 
     # ------------------------------------------------------------------ figure 3: error against speed
     speed_for_line = np.linspace(0.0, np.max(speed), 50)
     figure, (axis_along, axis_across) = plt.subplots(1, 2, sharey=True, figsize=FIGURE_SIZE_INCHES)
-    axis_along.scatter(speed[moving], error_along_motion[moving] * 1000, s=4, color="tab:blue", alpha=0.5)
+    axis_along.scatter(speed[moving], error_along_motion[moving] * 1000, s=SCATTER_POINT_SIZE, color="tab:blue", alpha=0.5)
     axis_along.plot(speed_for_line, (along_slope * speed_for_line + along_intercept) * 1000, color="black",
-                    linewidth=1.2, label=f"Fit, delay {-along_slope * 1000:.0f} ms")
+                    linewidth=LINE_WIDTH_FIT, label=f"Fit, delay {-along_slope * 1000:.0f} ms")
     axis_along.set_title("Along the motion")
     axis_along.set_xlabel("Riser speed [m/s]")
     axis_along.set_ylabel("Error [mm]")
     axis_along.legend(loc="best")
     axis_along.grid(True, alpha=0.3)
-    axis_across.scatter(speed[moving], error_across_motion[moving] * 1000, s=4, color="tab:orange", alpha=0.5)
+    axis_across.scatter(speed[moving], error_across_motion[moving] * 1000, s=SCATTER_POINT_SIZE, color="tab:orange", alpha=0.5)
     axis_across.set_title("Across the motion")
     axis_across.set_xlabel("Riser speed [m/s]")
     axis_across.grid(True, alpha=0.3)
     figure.tight_layout()
     figure.savefig(os.path.join(FIGURE_FOLDER, "riser_error_vs_speed.pdf"))
-
-    # ------------------------------------------------------------------ figure 4: error against distance
-    figure, axis_distance = plt.subplots(figsize=(FIGURE_SIZE_INCHES[0], FIGURE_SIZE_INCHES[1] * 0.7))
-    scatter = axis_distance.scatter(distance_to_lidar, error_distance * 1000, s=4, c=speed, cmap="viridis")
-    figure.colorbar(scatter, ax=axis_distance, label="Riser speed [m/s]")
-    axis_distance.set_xlabel("Distance from lidar to riser center [m]")
-    axis_distance.set_ylabel("Position error [mm]")
-    axis_distance.grid(True, alpha=0.3)
-    figure.tight_layout()
-    figure.savefig(os.path.join(FIGURE_FOLDER, "riser_error_vs_distance.pdf"))
 
     print(f"\nFigures saved to {FIGURE_FOLDER}")
     plt.show()
